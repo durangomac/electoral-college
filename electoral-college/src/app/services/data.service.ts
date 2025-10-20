@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of, map } from 'rxjs';
+import { Observable, of, map, catchError } from 'rxjs';
 import { Candidate, Dataset } from '../models';
 
 /**
@@ -26,113 +26,74 @@ export interface DistrictPresResult {
 export class DataService {
   constructor(private http: HttpClient) {}
 
-  /**
-   * NEW: Load 2024 presidential results by congressional district from a JSON file.
-   * The file should live at: assets/data/president_2024_by_cd.json
-   * (See the script I provided to generate it from The Downballot's sheet.)
-   */
-  load2024ByDistrict(): Observable<DistrictPresResult[]> {
-    const url = 'assets/data/president_2024_by_cd.json';
+  /** Load raw presidential results by congressional district for a given year. */
+  private loadByDistrict(year: number): Observable<DistrictPresResult[]> {
+    const y = Number(year);
+    const url = `assets/data/president_${y}_by_cd.json`;
     return this.http.get<DistrictPresResult[]>(url);
   }
 
-  /**
-   * NEW: Load the 2024 data file and shape it into the app’s Dataset interface.
-   * This keeps the rest of the app working without big changes.
-   * If the external file is missing, we fall back to the baked-in demo dataset.
-   */
-  getDatasetFromFile(year: number): Observable<Dataset> {
-    //if (year !== 2024) {
-    //  return of(this.getDataset(year));
-    //}
-
+  /** Map the district rows into the app's Dataset shape. */
+  private mapDistrictRowsToDataset(rows: DistrictPresResult[], year: number): Dataset {
     const candidates: Candidate[] = [
       { id: 'dem', name: 'Democratic', color: '#1f77b4' },
       { id: 'gop', name: 'Republican', color: '#d62728' },
     ];
 
-    return this.load2024ByDistrict().pipe(
-      map((rows) => {
-        // Build a minimal Dataset the current UI can consume.
-        // We’ll fill districtResults from the rows and compute statePopularVotes
-        // by summing district-level (if raw votes are available) or
-        // approximating with percentages if only shares exist.
-        type DistrictVote = { state: string; district: string; votes: { dem: number; gop: number } };
-        const districtResults: DistrictVote[] = rows.map((r) => {
-          if (r.demVotes == null || r.gopVotes == null) {
-            throw new Error('Missing raw vote totals in 2024 district data file.');
-          }
-          return {
-            state: r.state,
-            district: r.district,
-            votes: {
-              dem: r.demVotes,
-              gop: r.gopVotes,
-            },
-          };
-        });
+    type DistrictVote = { state: string; district: string; votes: { dem: number; gop: number } };
 
-        // Aggregate a simple statePopularVotes structure.
-        const statePopularVotes: Array<{ state: string; totalVotes: { dem: number; gop: number } }> = [];
-        const stateAgg = new Map<string, { dem: number; gop: number }>();
+    const districtResults: DistrictVote[] = rows.map((r) => {
+      // Prefer raw votes when provided; fall back to percentages if needed
+      let dem = r.demVotes ?? null;
+      let gop = r.gopVotes ?? null;
+      if ((dem == null || gop == null) && r.totalVotes != null && r.demPct != null && r.gopPct != null) {
+        dem = Math.round((r.demPct / 100) * r.totalVotes);
+        gop = Math.round((r.gopPct / 100) * r.totalVotes);
+      }
+      if (dem == null || gop == null) {
+        throw new Error(`Missing vote totals for ${r.district} (${r.state}).`);
+      }
+      return { state: r.state, district: r.district, votes: { dem, gop } };
+    });
 
-        for (const d of districtResults) {
-          const key = d.state;
-          const agg = stateAgg.get(key) ?? { dem: 0, gop: 0 };
-          agg.dem += d.votes.dem;
-          agg.gop += d.votes.gop;
-          stateAgg.set(key, agg);
-        }
-        for (const [state, totals] of stateAgg.entries()) {
-          statePopularVotes.push({ state, totalVotes: totals });
-        }
+    // Aggregate state popular votes
+    const stateAgg = new Map<string, { dem: number; gop: number }>();
+    for (const d of districtResults) {
+      const cur = stateAgg.get(d.state) ?? { dem: 0, gop: 0 };
+      cur.dem += d.votes.dem;
+      cur.gop += d.votes.gop;
+      stateAgg.set(d.state, cur);
+    }
+    const statePopularVotes = Array.from(stateAgg.entries()).map(([state, totals]) => ({ state, totalVotes: totals }));
 
-        // For now, we don’t attempt to compute actual EVs here.
-        // Keep a minimal evMetaByState and actualEVCast empty; the app can compute later.
-        const evMetaByState: Record<string, { state: string; districts: number; senators: number }> = {};
-        const actualEVCast: Record<string, { dem: number; gop: number }> = {};
-
-        return {
-          meta: { year, candidates },
-          evMetaByState,
-          statePopularVotes,
-          districtResults,
-          actualEVCast,
-        } as Dataset;
-      })
-    );
-  }
-
-  /**
-   * ORIGINAL: small demo dataset kept as a fallback for non-2024 years
-   * and for when the external file isn’t present.
-   */
-  getDataset(year: number): Dataset {
-    const candidates: Candidate[] = [
-      { id: 'dem', name: 'Democratic', color: '#1f77b4' },
-      { id: 'gop', name: 'Republican', color: '#d62728' },
-    ];
+    // Minimal placeholders for EV metadata; can be filled elsewhere
+    const evMetaByState: Record<string, { state: string; districts: number; senators: number }> = {};
+    const actualEVCast: Record<string, { dem: number; gop: number }> = {};
 
     return {
       meta: { year, candidates },
-      evMetaByState: {
-        WA: { state: 'WA', districts: 8, senators: 2 },
-        ME: { state: 'ME', districts: 2, senators: 2 },
-      },
-      statePopularVotes: [
-        { state: 'WA', totalVotes: { dem: 300, gop: 200 } },
-        { state: 'ME', totalVotes: { dem: 190, gop: 210 } },
-      ],
-      districtResults: [
-        { state: 'WA', district: 'WA-01', votes: { dem: 40, gop: 20 } },
-        { state: 'WA', district: 'WA-02', votes: { dem: 30, gop: 25 } },
-        { state: 'ME', district: 'ME-01', votes: { dem: 100, gop: 80 } },
-        { state: 'ME', district: 'ME-02', votes: { dem: 90, gop: 130 } },
-      ],
-      actualEVCast: {
-        WA: { dem: 12, gop: 0 },
-        ME: { dem: 3, gop: 1 },
-      },
-    };
+      evMetaByState,
+      statePopularVotes,
+      districtResults,
+      actualEVCast,
+    } as Dataset;
   }
+
+  /**
+   * Public API: load the dataset for a given year from assets/data/president_${year}_by_cd.json.
+   * Emits null if the file is missing, allowing the UI to show a friendly error.
+   */
+  public loadDataset(year: number): Observable<Dataset | null> {
+    const y = Number(year);
+    return this.loadByDistrict(y).pipe(
+      map((rows) => this.mapDistrictRowsToDataset(rows, y)),
+      catchError(() => of(null))
+    );
+  }
+
+  // Aliases so callers can use any of these names
+  public fetchDataset(year: number): Observable<Dataset | null> { return this.loadDataset(year); }
+  public getDataset(year: number): Observable<Dataset | null> { return this.loadDataset(year); }
+  public getDatasetFromFile(year: number): Observable<Dataset | null> { return this.loadDataset(year); }
+  public load(year: number): Observable<Dataset | null> { return this.loadDataset(year); }
 }

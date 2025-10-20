@@ -44,7 +44,13 @@ const FIPS_TO_USPS: Record<string, string> = {
   // Territories (keep if your map/data includes them)
   "60": "AS", "66": "GU", "69": "MP", "72": "PR", "78": "VI"
 };
-
+const TERR_USPS = new Set(['AS', 'GU', 'MP', 'PR', 'VI']);
+function allStates50DC(): string[] {
+  return Object.values(FIPS_TO_USPS)
+    .filter((usps) => !!usps && !TERR_USPS.has(usps))
+    .filter((usps, idx, arr) => arr.indexOf(usps) === idx)
+    .sort();
+}
 
 function getUspsFromFips(fips: string | number | undefined | null): string | null {
   if (fips == null) return null;
@@ -239,6 +245,10 @@ export class AppComponent implements OnInit {
   public Object = Object;
 
   public ready = false;
+  public currentYear: number = new Date().getFullYear();
+  public isLoadingDataset = false;
+  public pendingYear: number | null = null;
+  public errorMessage: string | null = null;
 
   // Debug/load guards
   private inFlightLoad: { year: number, startedAt: number } | null = null;
@@ -318,8 +328,24 @@ export class AppComponent implements OnInit {
     this.dataset$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((dataset: any) => {
+        // Guard: ignore datasets that don’t match the currently selected year
+        const dsY = dataset?.meta?.year ?? dataset?.year;
+        if (dsY != null && this.currentYear != null && dsY !== this.currentYear) {
+          console.warn('[app] ignoring dataset for year', dsY, 'because currentYear is', this.currentYear);
+          this.ready = false;
+          this.cdr.markForCheck();
+          return;
+        }
+        // If we receive a dataset matching the pending year, clear loading flags
+        if (dsY != null && this.pendingYear != null && dsY === this.pendingYear) {
+          this.isLoadingDataset = false;
+          this.pendingYear = null;
+        }
+        this.errorMessage = null; // clear any stale error once we get a dataset payload
         if (!dataset) {
           this.ready = false;
+          this.isLoadingDataset = false; // stream delivered empty/undefined
+          this.errorMessage = `Dataset could not be loaded or is missing for ${this.currentYear}.`;
           console.warn('[app] dataset$ emitted empty/undefined dataset');
           this.cdr.markForCheck();
           return;
@@ -333,6 +359,7 @@ export class AppComponent implements OnInit {
         console.log('[app] dataset meta year?', dataset?.meta?.year, 'top-level year?', dataset?.year);
         console.log('[app] dataset structure', dataset);
         this.latestDataset = dataset;
+        this.errorMessage = null;
 
         // Build a filtered list of district results that have valid, normalizable keys
         const rawDistricts: DistrictResult[] = (dataset.districtResults || []) as DistrictResult[];
@@ -422,16 +449,25 @@ export class AppComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((y) => {
         const yr = (y == null ? new Date().getFullYear() : y);
-        console.log('[app] year$ emitted →', yr);
-
+        const yrNum = Number(yr);
+        console.log('[app] year$ emitted →', yrNum);
+        // Update current selection and clear stale dataset/computed so old-year visuals don't render
+        this.currentYear = yrNum;
+        this.latestDataset = null;
+        this.store.dispatch(setDataset({ dataset: null } as any));
+        this.store.dispatch(setComputed({ computed: {} } as any));
+        this.ready = false;
+        this.resetAllStateModesToActual();
         // If dataset missing or mismatched, try to kick a load (without spamming)
         const dsYear = this.latestDataset?.meta?.year ?? this.latestDataset?.year;
-        const hasDatasetForYear = dsYear === yr;
+        const hasDatasetForYear = dsYear === yrNum;
+        this.isLoadingDataset = !hasDatasetForYear;
+        this.pendingYear = !hasDatasetForYear ? yrNum : null;
         if (!hasDatasetForYear) {
           // slight debounce to allow effects to fire first
           setTimeout(() => {
-            if (!this.latestDataset || (this.latestDataset?.meta?.year ?? this.latestDataset?.year) !== yr) {
-              this.tryLoadDatasetViaService(yr);
+            if (!this.latestDataset || (this.latestDataset?.meta?.year ?? this.latestDataset?.year) !== yrNum) {
+              this.tryLoadDatasetViaService(yrNum);
             }
           }, 400);
         }
@@ -522,9 +558,11 @@ export class AppComponent implements OnInit {
       console.log('[app] skip service load; already attempted for', year);
       return;
     }
-    this.serviceLoadAttempts.add(year);
-    this.inFlightLoad = { year, startedAt: Date.now() };
-    console.warn('[app] attempting DataService load for year', year);
+    // Resolve the year based on dropdown selection if the argument is malformed
+    const effectiveYear = Number.isFinite(+year) ? +year : Number(this.currentYear) || new Date().getFullYear();
+    this.serviceLoadAttempts.add(effectiveYear);
+    this.inFlightLoad = { year: effectiveYear, startedAt: Date.now() };
+    console.warn('[app] attempting DataService load for year', effectiveYear);
 
     try {
       const svc: any = this.data as any;
@@ -532,8 +570,8 @@ export class AppComponent implements OnInit {
       let invoked = false;
       for (const fn of tryFns) {
         if (typeof svc[fn] === 'function') {
-          console.log(`[app] calling DataService.${fn}(${year})`);
-          const maybe$ = svc[fn](year);
+          console.log(`[app] calling DataService.${fn}(${effectiveYear})`);
+          const maybe$ = svc[fn](effectiveYear);
           invoked = true;
           if (maybe$ && typeof maybe$.subscribe === 'function') {
             maybe$.subscribe({
@@ -542,7 +580,7 @@ export class AppComponent implements OnInit {
                   console.log(`[app] DataService.${fn} delivered dataset; dispatching setDataset`);
                   this.store.dispatch(setDataset({ dataset: ds } as any));
                 } else {
-                  console.warn(`[app] DataService.${fn} returned empty for`, year);
+                  console.warn(`[app] DataService.${fn} returned empty for`, effectiveYear);
                 }
               },
               error: (err: any) => {
@@ -556,7 +594,7 @@ export class AppComponent implements OnInit {
                 console.log(`[app] DataService.${fn} (promise) delivered dataset; dispatching setDataset`);
                 this.store.dispatch(setDataset({ dataset: ds } as any));
               } else {
-                console.warn(`[app] DataService.${fn} (promise) returned empty for`, year);
+                console.warn(`[app] DataService.${fn} (promise) returned empty for`, effectiveYear);
               }
             }).catch((err: any) => console.warn(`[app] DataService.${fn} (promise) failed`, err));
           } else {
@@ -578,14 +616,15 @@ export class AppComponent implements OnInit {
     // Ensure we have an initial year in the store so effects can load the dataset
     this.year$.pipe(take(1)).subscribe((y) => {
       const yr = (y == null ? new Date().getFullYear() : y);
-      console.log('[app] bootstrapping year →', yr);
-      this.store.dispatch(setYear({ year: yr } as any));
+      const yrNum = Number(yr);
+      console.log('[app] bootstrapping year →', yrNum);
+      this.store.dispatch(setYear({ year: yrNum } as any));
 
       // Watchdog: if dataset hasn’t arrived shortly, try to kick a load via DataService
       setTimeout(() => {
         if (!this.latestDataset) {
           console.warn('[app] dataset still not loaded; attempting to load with DataService');
-          this.tryLoadDatasetViaService(yr);
+          this.tryLoadDatasetViaService(yrNum);
         }
       }, 1500);
     });
@@ -594,9 +633,62 @@ export class AppComponent implements OnInit {
   // Header year change → push to store (DataService likely reacts via effects)
   onYearChange(year: number) {
     try {
+      console.log('[app] onYearChange triggered', year);
+      // Coerce year from dropdown (may arrive as string) to a number
+      year = Number(year);
+      // Clear prior UI state and force modes back to "actual"
+      this.errorMessage = null;
+      this.resetAllStateModesToActual();
+      this.latestOverrides = {};
+      this.ready = false;
+      // Update current selection and clear dataset/computed to avoid stale renders
+      this.currentYear = year;
+      this.latestDataset = null;
+      this.store.dispatch(setDataset({ dataset: null } as any));
+      this.store.dispatch(setComputed({ computed: {} } as any));
+
+      // Mark loading & remember which year we're waiting on
+      this.isLoadingDataset = true;
+      this.pendingYear = year;
+
+      // Kick the store/effects
       this.store.dispatch(setYear({ year } as any));
+
+      // After a brief window, if we still don't see a dataset for this year, surface an error + try service
+      setTimeout(() => {
+        const dsYear = this.latestDataset?.meta?.year ?? this.latestDataset?.year;
+        if (dsYear !== year) {
+          console.warn('[app] no dataset detected for', year);
+          this.errorMessage = `No dataset found for ${year}. Click “Reload” or use Download to fetch this year's data.`;
+          this.tryLoadDatasetViaService(year);
+          this.cdr.markForCheck();
+        }
+      }, 1500);
     } catch (e) {
       console.warn('[app] onYearChange failed', e);
+      this.errorMessage = 'An error occurred while changing years.';
+      this.isLoadingDataset = false;
+      this.pendingYear = null;
+      this.cdr.markForCheck();
+    }
+  }
+
+  /** Force all known states back to "actual" (winner-take-all) */
+  private resetAllStateModesToActual(): void {
+    try {
+      const baseline = allStates50DC();
+      const dynamic = new Set<string>([
+        ...Object.keys(this.evByState || {}),
+        ...Object.keys(this.statewideWinner || {}),
+        ...((this.statesList || []) as string[])
+      ]);
+      const states = new Set<string>([...baseline, ...dynamic]);
+      for (const st of states) {
+        if (!st || st.length !== 2) continue;
+        this.store.dispatch(setStateMode({ state: st, mode: 'actual' } as any));
+      }
+    } catch (e) {
+      console.warn('[app] resetAllStateModesToActual failed', e);
     }
   }
 
@@ -774,7 +866,7 @@ export class AppComponent implements OnInit {
 
   // Manual debug helper (call from DevTools): window.appDebugReload(2024)
   public appDebugReload = (year?: number) => {
-    const y = year ?? (this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
+    const y = Number(year ?? this.currentYear ?? this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
     console.warn('[app] manual reload requested for year', y);
     this.store.dispatch(setYear({ year: y } as any));
     this.tryLoadDatasetViaService(y);

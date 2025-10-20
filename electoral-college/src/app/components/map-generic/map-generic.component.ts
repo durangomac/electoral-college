@@ -28,6 +28,46 @@ export class MapGenericComponent implements OnChanges {
   @Input() colorMap!: Record<string, string>;
   @Input() labelsByKey?: Record<string, string> | null;
   @Input() labels?: Record<string, string> | null;
+  @Input() height?: string; // e.g., '50vh', '300px'
+  /**
+   * Gradient modes:
+   *  - 'fixed50': midpoint at 50% (blue→neutral→red)
+   *  - 'proportional': midpoint at Dem share from labels (e.g., dem 6 / gop 4 → mid at 60%)
+   */
+  @Input() gradientMode: 'fixed50' | 'proportional' = 'fixed50';
+  @Input() neutralBase: string = '#ccc'; // used as 0% shade reference for proportional solid fill
+  private parseDemGopFromLabel(label: string | undefined | null): { dem: number, gop: number } | null {
+    if (!label) return null;
+    const s = String(label).toLowerCase();
+    // Accept forms like: "CO: dem 6 / gop 4" or "dem 6 / gop 4" (state prefix optional)
+    const m = s.match(/dem\s*(\d+)\s*\/\s*gop\s*(\d+)/);
+    if (m) {
+      return { dem: Number(m[1]), gop: Number(m[2]) };
+    }
+    // Also accept reversed order just in case
+    const m2 = s.match(/gop\s*(\d+)\s*\/\s*dem\s*(\d+)/);
+    if (m2) {
+      return { dem: Number(m2[2]), gop: Number(m2[1]) };
+    }
+    return null;
+  }
+
+  private stateProportionalFill(key: string, label: string | undefined): string {
+    // If no label or no parsed numbers, fall back to winnerMap color or neutral
+    const parsed = this.parseDemGopFromLabel(label);
+    if (!parsed) {
+      const w = key ? this.winnerMap?.[key] : '';
+      return w ? (this.colorMap?.[w] || '#bbb') : this.neutralBase;
+    }
+    const total = Math.max(1, parsed.dem + parsed.gop);
+    if (parsed.dem === parsed.gop) return this.neutralBase; // exact split → neutral
+    const winner = parsed.dem > parsed.gop ? 'dem' : 'gop';
+    const share = (winner === 'dem' ? parsed.dem : parsed.gop) / total; // e.g., 0.6, 0.75
+    const target = this.colorMap?.[winner] || (winner === 'dem' ? '#0015bc' : '#de0100');
+    // Interpolate from neutralBase → winner color by winner share
+    const interp = d3.interpolateRgb(this.neutralBase, target);
+    return interp(share);
+  }
 
   @ViewChild('svg', { static: true }) svgRef!: ElementRef<SVGSVGElement>;
 
@@ -177,6 +217,12 @@ export class MapGenericComponent implements OnChanges {
     // Clear any prior content
     svgSel.selectAll('*').remove();
 
+    // Apply height if provided
+    if (this.height && this.svgRef?.nativeElement) {
+      this.svgRef.nativeElement.style.height = this.height;
+      this.svgRef.nativeElement.style.width = '100%'; // keep responsive width
+    }
+    
     // Load topojson (with fallbacks/caching)
     let topo: any;
     try {
@@ -208,22 +254,44 @@ export class MapGenericComponent implements OnChanges {
       .append('path')
       .attr('d', path as any)
       .attr('class', 'unit')
-      .attr('fill', this.getFillColor as any)
+      .attr('fill', (d: any) => {
+        const props = d.properties || {};
+        const rawKey = this.keyFromProps(props) || '';
+        const isDistrict = this.mapType === 'districts';
+        const key = isDistrict ? this.normalizeDistrictKey(rawKey) : (rawKey ? rawKey.toUpperCase() : '');
+        if (!key) return '#eee';
+
+        if (!isDistrict) {
+          // Solid proportional shade toward winner color based on labels (e.g., "CO: dem 6 / gop 4")
+          const label = (this.labels && this.labels[key]) ? this.labels[key]
+                      : (this.labelsByKey && this.labelsByKey[key]) ? this.labelsByKey[key]
+                      : undefined;
+          return this.stateProportionalFill(key, label);
+        }
+        // Districts remain solid by winner color
+        return this.getFillColor({ properties: props });
+      })
       .attr('stroke', '#fff')
       .attr('stroke-width', 0.75)
       .append('title')
       .text((d: any) => {
         const props = d.properties || {};
         const rawKey = this.keyFromProps(props) || '';
-        const key = this.mapType === 'districts' ? this.normalizeDistrictKey(rawKey) : rawKey;
-        const label = key && this.labelsByKey ? this.labelsByKey[key] : '';
-        if (label) return label;
+        const isDistrict = this.mapType === 'districts';
+        const key = isDistrict ? this.normalizeDistrictKey(rawKey) : (rawKey ? rawKey.toUpperCase() : '');
+        // Prefer `labels` (proportional captions), then fall back to legacy `labelsByKey`
+        let label = '';
+        if (key) {
+          if (this.labels && this.labels[key]) label = this.labels[key];
+          else if (this.labelsByKey && this.labelsByKey[key]) label = this.labelsByKey[key];
+        }
+        if (label) return label; // e.g., "CO: dem 5 / gop 3"
         const w = key ? this.winnerMap?.[key] : '';
         return w ? `${key}: ${w}` : key || '(unknown)';
       });
 
-    // Optional on-map captions for state maps when labelsByKey provided
-    if (this.labelsByKey && this.mapType === 'state') {
+    // Optional on-map captions for state maps when labels are provided
+    if ((this.labels || this.labelsByKey) && this.mapType === 'state') {
       g.selectAll('text.caption')
         .data((geo as any).features)
         .enter()
@@ -236,8 +304,11 @@ export class MapGenericComponent implements OnChanges {
         .attr('x', (d: any) => (path.centroid(d)[0]))
         .attr('y', (d: any) => (path.centroid(d)[1]))
         .text((d: any) => {
-          const key = this.keyFromProps(d.properties || {}) || '';
-          return (key && this.labelsByKey![key]) ? this.labelsByKey![key] : '';
+          const key = (this.keyFromProps(d.properties || {}) || '').toUpperCase();
+          if (!key) return '';
+          if (this.labels && this.labels[key]) return this.labels[key];
+          if (this.labelsByKey && this.labelsByKey[key]) return this.labelsByKey[key];
+          return '';
         });
     }
 
@@ -261,10 +332,20 @@ export class MapGenericComponent implements OnChanges {
     if (!this.geojson || !this.svgRef?.nativeElement) return;
     try {
       const svgSel = d3.select(this.svgRef.nativeElement);
+      const isDistrict = this.mapType === 'districts';
       svgSel.selectAll('path.unit')
         .transition()
         .duration(250)
-        .attr('fill', this.getFillColor as any);
+        .attr('fill', (d: any) => {
+          if (isDistrict) return this.getFillColor(d);
+          const props = d?.properties || {};
+          const rawKey = this.keyFromProps(props) || '';
+          const key = rawKey ? rawKey.toUpperCase() : '';
+          const label = key && this.labels ? this.labels[key]
+                      : key && this.labelsByKey ? this.labelsByKey[key]
+                      : undefined;
+          return key ? this.stateProportionalFill(key, label) : this.neutralBase;
+        });
     } catch (e) {
       console.warn('[map-generic] updateColors() failed:', e);
     }

@@ -1,9 +1,27 @@
-<div class="bar" *ngIf="sum">
+<div class="bar" *ngIf="sum" [style.position]="'relative'">
   <div class="segment"
        *ngFor="let k of keys()"
        [style.width.%]="(totals[k]/sum)*100"
        [style.background]="colors[k]"
        [title]="k + ': ' + totals[k]">
+  </div>
+  <!-- 270 to win marker -->
+  <div class="midpoint-marker"
+       [style.position]="'absolute'"
+       [style.left.%]="(270 / sum) * 100"
+       [style.top.px]="0"
+       [style.bottom.px]="0"
+       [style.width.px]="2"
+       style="background: rgba(0,0,0,0.45); transform: translateX(-1px);"
+       title="270 to win"
+       aria-label="270 to win">
+  </div>
+  <div class="midpoint-label"
+       [style.position]="'absolute'"
+       [style.left.%]="(270 / sum) * 100"
+       [style.top.px]="-16"
+       style="font-size: 11px; line-height: 1; transform: translateX(-50%); color: #333; white-space: nowrap;">
+    270
   </div>
 </div>
 <div class="legend">

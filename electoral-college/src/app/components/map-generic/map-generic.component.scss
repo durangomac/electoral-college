@@ -1,0 +1,29 @@
+.map-generic {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:host ::ng-deep .unit {
+  transition: fill 150ms ease-in-out;
+}
+.map-generic-container {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.map-toolbar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+}
+
+.reset-zoom-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+}

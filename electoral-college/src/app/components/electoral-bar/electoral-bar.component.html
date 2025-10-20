@@ -1,0 +1,13 @@
+<div class="bar" *ngIf="sum">
+  <div class="segment"
+       *ngFor="let k of keys()"
+       [style.width.%]="(totals[k]/sum)*100"
+       [style.background]="colors[k]"
+       [title]="k + ': ' + totals[k]">
+  </div>
+</div>
+<div class="legend">
+  <span *ngFor="let k of keys()" class="legend-item">
+    <span class="swatch" [style.background]="colors[k]"></span>{{ k }}: {{ totals[k] }}
+  </span>
+</div>

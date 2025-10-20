@@ -1,0 +1,16 @@
+<div class="panel">
+  <h3>State Allocation Modes</h3>
+  <div class="row all-states">
+    <div class="state">All States</div>
+    <select [(ngModel)]="allMode" (ngModelChange)="onModeChangeAll($event)">
+      <option [ngValue]="'custom'">Custom</option>
+      <option *ngFor="let m of modes" [ngValue]="m.key">{{ m.label }}</option>
+    </select>
+  </div>
+  <div class="row" *ngFor="let s of states">
+    <div class="state">{{ s }}</div>
+    <select [ngModel]="overrides[s] || defaultMode" (ngModelChange)="onModeChange(s, $event)">
+      <option *ngFor="let m of modes" [ngValue]="m.key">{{ m.label }}</option>
+    </select>
+  </div>
+</div>

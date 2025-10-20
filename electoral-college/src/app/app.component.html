@@ -1,0 +1,71 @@
+<app-header [year]="(year$|async)!" (yearChange)="onYearChange($event)"></app-header>
+
+<main class="layout">
+  <ng-template #loading>
+    <p style="padding:1rem">Loading dataset…</p>
+  </ng-template>
+
+  <ng-container *ngIf="ready; else loading">
+    <section class="top">
+      <app-electoral-bar
+        [totals]="(computed$|async)?.totalByCandidate || {}"
+        [colors]="colors">
+      </app-electoral-bar>
+    </section>
+
+    <section class="maps-grid">
+      <div class="map-col">
+        <h3>House Districts (1 EV each)</h3>
+        <app-map-generic 
+          [mapType]="'districts'"
+          [topoUrl]="districtsTopoUrl"
+          [winnerMap]="perDistrictWinnerDisplay"
+          [colorMap]="colors">
+        </app-map-generic>
+      </div>
+      <div class="map-col">
+        <h3>Senate EVs (2 per state)</h3>
+        <app-map-generic [mapType]="'senate'"
+          [topoUrl]="'assets/geo/us-states-topo.json'"
+          [winnerMap]="statewideWinner"
+          [colorMap]="colors">
+        </app-map-generic>
+      </div>
+    </section>
+    <section class="summary-grid">
+      <div class="summary-table-container">
+        <h3>State Summary</h3>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Total EV</th>
+              <th *ngFor="let cid of (candidateOrder || [])">
+                <span class="swatch" [style.background]="colors[cid]"></span>
+                {{ cid }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of (stateSummary || []); trackBy: trackByState">
+              <td>{{ row.state }}</td>
+              <td>{{ row.total }}</td>
+              <td *ngFor="let cid of (candidateOrder || [])">
+                {{ row.byCandidate[cid] || 0 }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="controls">
+        <app-state-controls
+          [states]="statesList"
+          [overrides]="latestOverrides || {}"
+          (changeMode)="onChangeStateMode($event)">
+        </app-state-controls>
+      </aside>
+    </section>
+
+  </ng-container>
+</main>

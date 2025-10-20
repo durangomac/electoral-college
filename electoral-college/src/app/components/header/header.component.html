@@ -1,0 +1,9 @@
+<header class="header">
+  <div class="brand">Electoral College Visualizer</div>
+  <div>
+    <label>Election Year:</label>
+    <select [ngModel]="year" (ngModelChange)="yearChange.emit($event)">
+      <option *ngFor="let y of years" [ngValue]="y">{{ y }}</option>
+    </select>
+  </div>
+</header>

@@ -21,6 +21,7 @@ export class StateControlsComponent {
     { key: 'by_district', label: 'By District (+2 statewide)' },
     { key: 'state_proportional', label: 'Statewide Proportional' },
     { key: 'national_popular', label: 'National Popular Winner' },
+    { key: 'national_proportional', label: 'National Proportional'},
   ];
   allMode: AllocationMode = this.defaultMode;
 

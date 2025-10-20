@@ -26,7 +26,8 @@ export type AllocationMode =
   | 'actual'
   | 'by_district'
   | 'state_proportional'
-  | 'national_popular';
+  | 'national_popular'
+  | 'national_proportional';
 
 export interface StateOverride {
   state: string;

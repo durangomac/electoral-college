@@ -65,11 +65,17 @@ function normalizeStateKey(k: string | number | undefined | null): string | null
   return toUspsFromFipsOrUsps(k);
 }
 
-function normalizeMode(x: any): 'actual' | 'by-district' {
+function normalizeMode(x: any): 'actual' | 'by-district' | 'state_proportional' {
   const v = (typeof x === 'string' ? x : (x && x.mode)) || '';
   const s = String(v).toLowerCase();
   if (['actual', 'certified', 'winner-take-all', 'wta', 'winner', 'statewide'].includes(s)) return 'actual';
   if (['by-district', 'by_district', 'bydistrict', 'district', 'me', 'ne', 'maine', 'nebraska'].includes(s)) return 'by-district';
+  // Treat national_* proportional modes the same as statewide proportional for UI allocation/summary
+  if ([
+    'state_proportional', 'statewide_proportional', 'state-proportional', 'proportional',
+    'national_popular', 'nationwide_proportional', 'national-proportional', 'npv', 'npvi',
+    'national_proportional'
+  ].includes(s)) return 'state_proportional';
   return 'actual';
 }
 
@@ -253,6 +259,7 @@ export class AppComponent implements OnInit {
   evByState: Record<string, number> = {};
   candidateOrder: string[] = [];
   stateSummary: { state: string; total: number; byCandidate: Record<string, number> }[] = [];
+  private computedPerState: Record<string, Record<string, number>> = {};
 
   // Derived view model for proportional map (winner fill + EV split caption)
   proportionalMap$!: Observable<{ fillByState: Record<string, string>, labels: Record<string, string> }>;
@@ -292,11 +299,11 @@ export class AppComponent implements OnInit {
           if (dem || gop) {
             labels[st] = `${st}: dem ${dem} / gop ${gop}`;
           } else {
-            const pairs = Object.entries(evs || {}).sort((a,b) => (b[1]||0) - (a[1]||0));
+            const pairs = Object.entries(evs || {}).sort((a, b) => (b[1] || 0) - (a[1] || 0));
             if (pairs[0] && pairs[1]) {
-              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1]||0} / ${pairs[1][0]} ${pairs[1][1]||0}`;
+              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1] || 0} / ${pairs[1][0]} ${pairs[1][1] || 0}`;
             } else if (pairs[0]) {
-              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1]||0}`;
+              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1] || 0}`;
             } else {
               labels[st] = st;
             }
@@ -468,6 +475,7 @@ export class AppComponent implements OnInit {
         this.evByState = c.evByState || {};
         this.statewideWinner = c.statewideWinner || {};
         this.perDistrictWinner = c.perDistrictWinner || {};
+        this.computedPerState = c.perState || {};
         {
           const fromEv = Object.keys(this.evByState || {});
           const fromStatewide = Object.keys(this.statewideWinner || {});
@@ -497,9 +505,9 @@ export class AppComponent implements OnInit {
   get isProportionalMode(): boolean {
     const ov = this.latestOverrides || {};
     for (const v of Object.values(ov) as any[]) {
-      const s = (typeof v === 'string' ? v : v?.mode) || '';
-      const m = String(s).toLowerCase();
-      if (m === 'state_proportional' || m === 'national_popular') return true;
+      const mRaw = (typeof v === 'string' ? v : v?.mode) || '';
+      const m = String(mRaw).toLowerCase();
+      if (m === 'state_proportional' || m === 'national_popular' || m === 'national_proportional') return true;
     }
     return false;
   }
@@ -656,7 +664,7 @@ export class AppComponent implements OnInit {
     // Fallback to prior normalization using the known order
     return normalizeCandidateId(s, this.candidateOrder || []);
   }
-  private resolveStateMode(state: string): 'actual' | 'by-district' {
+  private resolveStateMode(state: string): 'actual' | 'by-district' | 'state_proportional' | 'national_popular' {
     const s = String(state).toUpperCase();
     const rawEntry = this.latestOverrides?.[s];
     const raw = (typeof rawEntry === 'string') ? rawEntry : rawEntry?.mode;
@@ -723,24 +731,35 @@ export class AppComponent implements OnInit {
       let totalEV = this.evByState[state];
 
       if (mode === 'actual') {
-        // Winner‑take‑all: assign ALL EV to statewide winner
+        // Winner-take-all: assign ALL EV to statewide winner
         let assignEV: number | undefined = Number.isFinite(totalEV as any) ? (totalEV as number) : undefined;
         if (assignEV === undefined) {
-          const nDistricts = Object.values(districtWinsByStateDisplay[state] || {}).reduce((a, b) => a + (b as number), 0);
+          const nDistricts = Object.values(districtWinsByStateDisplay[state] || {})
+            .reduce((a, b) => a + (b as number), 0);
           assignEV = 2 + nDistricts;
         }
         if (statewide && Number.isFinite(assignEV)) {
           byCandidate[statewide] = (byCandidate[statewide] || 0) + (assignEV as number);
         }
         totalEV = Number.isFinite(totalEV as any) ? (totalEV as number) : (assignEV as number);
-      } else {
+      } else if (mode === 'by-district') {
         // By-district: +1 per district winner shown on the map, +2 to the statewide winner
         if (statewide) byCandidate[statewide] = (byCandidate[statewide] || 0) + 2;
         for (const [cand, seats] of Object.entries(districtWinsByStateDisplay[state] || {})) {
           byCandidate[cand] = (byCandidate[cand] || 0) + (seats as number);
         }
         if (!Number.isFinite(totalEV as any)) {
-          totalEV = Object.values(byCandidate).reduce((a: number, b: number) => a + b, 0);
+          totalEV = Object.values(byCandidate).reduce((a: number, b: number) => a + (b as number), 0);
+        }
+      } else {
+        // Proportional modes: use the allocator's computed per-state EV split
+        const split = this.computedPerState?.[state] || {};
+        for (const cid of Object.keys(split)) {
+          byCandidate[cid] = (byCandidate[cid] || 0) + (split[cid] || 0);
+        }
+        // If EV total missing, derive from split
+        if (!Number.isFinite(totalEV as any)) {
+          totalEV = Object.values(split).reduce((a: number, b: number) => a + (b as number), 0);
         }
       }
 

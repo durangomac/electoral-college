@@ -49,12 +49,13 @@ function normalizeDistrictKey(k: any): string | null {
   if (m3) return `${m3[1]}-${m3[2].padStart(2, '0')}`;
   return s;
 }
-function normalizeMode(x: any): 'actual' | 'by_district' | 'state_proportional' | 'national_popular' {
+function normalizeMode(x: any): 'actual' | 'by_district' | 'state_proportional' | 'national_popular' | 'national_proportional' {
   const v = (typeof x === 'string' ? x : (x && (x.mode ?? x.type))) || '';
   const s = String(v).toLowerCase();
   if (['actual','certified','winner','wta','winner-take-all'].includes(s)) return 'actual';
   if (['by-district','by_district','district','me','ne','maine','nebraska'].includes(s)) return 'by_district';
   if (['state_proportional','state-proportional','proportional','hamilton'].includes(s)) return 'state_proportional';
+  if (['national_proportional','national-proportional','nationwide_proportional','nationwide-proportional','npv_prop','npvi_prop'].includes(s)) return 'national_proportional';
   if (['national_popular','national-popular','npv','compact'].includes(s)) return 'national_popular';
   return 'actual';
 }
@@ -115,7 +116,7 @@ export class AllocationService {
     const nationalWinner = this.argmax(nationalTotals);
 
     // Normalize overrides to USPS & canonical modes
-    const overridesUSPS: Record<string, 'actual' | 'by_district' | 'state_proportional' | 'national_popular'> = {};
+    const overridesUSPS: Record<string, 'actual' | 'by_district' | 'state_proportional' | 'national_popular' | 'national_proportional'> = {};
     for (const [k, v] of Object.entries(overrides || {})) {
       const usps = toUspsFromFipsOrUsps(k) || String(k).toUpperCase();
       overridesUSPS[usps] = normalizeMode(v);
@@ -207,13 +208,14 @@ export class AllocationService {
           }
         }
       } else if (mode === 'state_proportional') {
-        // Statewide proportional allocation (Hamilton) across ALL EVs, including Senate seats.
-        // We intentionally do **not** award Senate EVs to the statewide winner separately.
-        // totalEV already equals (districtsCount + senators), so Hamilton receives the full pool.
+        // Statewide proportional allocation (Hamilton) across ALL EVs for this state
         const pv = pvByState[state];
         if (pv) {
           evs = this.hamiltonAllocate(pv.totalVotes, totalEV, candIds);
         }
+      } else if (mode === 'national_proportional') {
+        // National proportional: allocate each state's total EV by the **national** popular vote shares
+        evs = this.hamiltonAllocate(nationalTotals, totalEV, candIds);
       } else if (mode === 'national_popular') {
         if (nationalWinner) evs[nationalWinner] = totalEV;
       }

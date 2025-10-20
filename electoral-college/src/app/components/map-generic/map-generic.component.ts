@@ -12,7 +12,7 @@ const FIPS_TO_USPS: Record<string, string> = {
   "50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"
 };
 
-type MapType = 'districts' | 'senate';
+type MapType = 'districts' | 'state';
 
 @Component({
   selector: 'app-map-generic',
@@ -26,6 +26,8 @@ export class MapGenericComponent implements OnChanges {
   @Input() topoUrl!: string;
   @Input() winnerMap!: Record<string, string>;
   @Input() colorMap!: Record<string, string>;
+  @Input() labelsByKey?: Record<string, string> | null;
+  @Input() labels?: Record<string, string> | null;
 
   @ViewChild('svg', { static: true }) svgRef!: ElementRef<SVGSVGElement>;
 
@@ -76,7 +78,7 @@ export class MapGenericComponent implements OnChanges {
     // Normalize to two-letter USPS state and (for districts) a two-char district label
     if (!props) return null;
 
-    if (this.mapType === 'senate') {
+    if (this.mapType === 'state') {
       // State-only shapes
       const st1 = (props?.STUSPS || props?.state || props?.STATE || '')
         .toString()
@@ -214,9 +216,30 @@ export class MapGenericComponent implements OnChanges {
         const props = d.properties || {};
         const rawKey = this.keyFromProps(props) || '';
         const key = this.mapType === 'districts' ? this.normalizeDistrictKey(rawKey) : rawKey;
+        const label = key && this.labelsByKey ? this.labelsByKey[key] : '';
+        if (label) return label;
         const w = key ? this.winnerMap?.[key] : '';
         return w ? `${key}: ${w}` : key || '(unknown)';
       });
+
+    // Optional on-map captions for state maps when labelsByKey provided
+    if (this.labelsByKey && this.mapType === 'state') {
+      g.selectAll('text.caption')
+        .data((geo as any).features)
+        .enter()
+        .append('text')
+        .attr('class', 'caption')
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 10)
+        .attr('fill', '#111')
+        .attr('pointer-events', 'none')
+        .attr('x', (d: any) => (path.centroid(d)[0]))
+        .attr('y', (d: any) => (path.centroid(d)[1]))
+        .text((d: any) => {
+          const key = this.keyFromProps(d.properties || {}) || '';
+          return (key && this.labelsByKey![key]) ? this.labelsByKey![key] : '';
+        });
+    }
 
     // Create a SINGLE zoom instance and store it for reuse
     const zoomBehavior = d3.zoom<SVGSVGElement, unknown>()

@@ -14,21 +14,31 @@
     </section>
 
     <section class="maps-grid">
-      <div class="map-col">
+      <div class="map-col" *ngIf="!isProportionalMode">
         <h3>House Districts (1 EV each)</h3>
-        <app-map-generic 
+        <app-map-generic #distMap
           [mapType]="'districts'"
           [topoUrl]="districtsTopoUrl"
           [winnerMap]="perDistrictWinnerDisplay"
           [colorMap]="colors">
         </app-map-generic>
       </div>
-      <div class="map-col">
+      <div class="map-col" *ngIf="!isProportionalMode">
         <h3>Senate EVs (2 per state)</h3>
-        <app-map-generic [mapType]="'senate'"
+        <app-map-generic #senMap [mapType]="'state'"
           [topoUrl]="'assets/geo/us-states-topo.json'"
           [winnerMap]="statewideWinner"
           [colorMap]="colors">
+        </app-map-generic>
+      </div>
+      <div class="map-col" *ngIf="isProportionalMode">
+        <h3>Proportional View (winner fill + EV split)</h3>
+        <app-map-generic #propMap
+          [mapType]="'state'"
+          [topoUrl]="statesTopoUrl"
+          [winnerMap]="(computed$|async)?.statewideWinner"
+          [colorMap]="colors"
+          [labels]="(proportionalMap$|async)?.labels">
         </app-map-generic>
       </div>
     </section>

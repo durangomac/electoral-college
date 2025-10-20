@@ -25,6 +25,7 @@ import { StateControlsComponent } from './components/state-controls/state-contro
 import { Component, OnInit, DestroyRef, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs/operators';
+import { map, shareReplay } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { AllocationService } from './services/allocation.service';
 import { DataService } from './services/data.service';
@@ -253,6 +254,9 @@ export class AppComponent implements OnInit {
   candidateOrder: string[] = [];
   stateSummary: { state: string; total: number; byCandidate: Record<string, number> }[] = [];
 
+  // Derived view model for proportional map (winner fill + EV split caption)
+  proportionalMap$!: Observable<{ fillByState: Record<string, string>, labels: Record<string, string> }>;
+
   @ViewChild('districtMap') districtMap?: MapGenericComponent;
   @ViewChild('stateMap') stateMap?: MapGenericComponent;
 
@@ -267,6 +271,41 @@ export class AppComponent implements OnInit {
     this.dataset$ = this.store.select(selectDataset);
     this.computed$ = this.store.select(selectComputed);
     this.overrides$ = this.store.select(selectOverrides);
+
+    // Initialize proportionalMap$ AFTER computed$ is assigned to avoid undefined.pipe during field init
+    this.proportionalMap$ = this.computed$.pipe(
+      map((c: any) => {
+        if (!c || typeof c !== 'object') return { fillByState: {}, labels: {} };
+        const fill: Record<string, string> = {};
+        const labels: Record<string, string> = {};
+        const winners = c.statewideWinner ?? {};
+        const colors = c.colors ?? {};
+        const perState = c.perState ?? {};
+
+        for (const st of Object.keys(perState)) {
+          const w = winners[st];
+          fill[st] = (w && colors[w]) ? colors[w] : '#aaa';
+
+          const evs = perState[st] as Record<string, number>;
+          const dem = evs?.['dem'] ?? 0;
+          const gop = evs?.['gop'] ?? 0;
+          if (dem || gop) {
+            labels[st] = `${st}: dem ${dem} / gop ${gop}`;
+          } else {
+            const pairs = Object.entries(evs || {}).sort((a,b) => (b[1]||0) - (a[1]||0));
+            if (pairs[0] && pairs[1]) {
+              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1]||0} / ${pairs[1][0]} ${pairs[1][1]||0}`;
+            } else if (pairs[0]) {
+              labels[st] = `${st}: ${pairs[0][0]} ${pairs[0][1]||0}`;
+            } else {
+              labels[st] = st;
+            }
+          }
+        }
+        return { fillByState: fill, labels };
+      }),
+      shareReplay(1)
+    );
 
     // Derive stable objects once per dataset emission (prevents change-detection storms)
     this.dataset$
@@ -450,6 +489,19 @@ export class AppComponent implements OnInit {
         this.ready = true;
         this.cdr.markForCheck();
       });
+
+    // --- End of constructor ---
+  }
+
+  // Detect if a proportional mode is active from the latest overrides
+  get isProportionalMode(): boolean {
+    const ov = this.latestOverrides || {};
+    for (const v of Object.values(ov) as any[]) {
+      const s = (typeof v === 'string' ? v : v?.mode) || '';
+      const m = String(s).toLowerCase();
+      if (m === 'state_proportional' || m === 'national_popular') return true;
+    }
+    return false;
   }
 
   // Best-effort loader for when effects aren't wiring the dataset; safe to call repeatedly
@@ -711,12 +763,19 @@ export class AppComponent implements OnInit {
   // Fallback-aware topo URL for districts map (used by template)
   public get districtsTopoUrl(): string {
     const meta: any = this.latestDataset?.meta || {};
-    return (
-      meta.districtTopoUrl ||
-      meta.topoUrl ||
-      meta.districtsTopo ||
-      'assets/geo/us-cds-topo.json'
-    );
+    // Prefer any URLs provided by the dataset meta first
+    const fromMeta = meta.districtTopoUrl || meta.topoUrl || meta.districtsTopo;
+    if (fromMeta) return fromMeta;
+
+    // Fall back to a year-specific default like `assets/geo/us-cds-2024-topo.json`
+    const yr = (this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
+    const y = Number.isFinite(yr as number) ? (yr as number) : new Date().getFullYear();
+    return `assets/geo/us-cds-${y}-topo.json`;
+  }
+
+  // Expose the states TopoJSON URL for the proportional map
+  public get statesTopoUrl(): string {
+    return 'assets/geo/us-states-topo.json';
   }
 
   /** Reset only the district (House) map zoom/center */

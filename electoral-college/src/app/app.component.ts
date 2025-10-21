@@ -245,7 +245,8 @@ export class AppComponent implements OnInit {
   public Object = Object;
 
   public ready = false;
-  public currentYear: number = new Date().getFullYear();
+  // Single source of truth is the store's year; mirror it privately (no system-year default)
+  private lastSelectedYear: number | null = null;
   public isLoadingDataset = false;
   public pendingYear: number | null = null;
   public errorMessage: string | null = null;
@@ -253,6 +254,8 @@ export class AppComponent implements OnInit {
   // Debug/load guards
   private inFlightLoad: { year: number, startedAt: number } | null = null;
   private serviceLoadAttempts = new Set<number>();
+  // Short cooldown per year to allow retries without spamming
+  private lastAttemptTs: Record<number, number> = {};
 
   private latestDataset: any = null;
   latestOverrides: any = null;
@@ -330,8 +333,8 @@ export class AppComponent implements OnInit {
       .subscribe((dataset: any) => {
         // Guard: ignore datasets that don’t match the currently selected year
         const dsY = dataset?.meta?.year ?? dataset?.year;
-        if (dsY != null && this.currentYear != null && dsY !== this.currentYear) {
-          console.warn('[app] ignoring dataset for year', dsY, 'because currentYear is', this.currentYear);
+        if (dsY != null && this.lastSelectedYear != null && dsY !== this.lastSelectedYear) {
+          this.errorMessage = `Dataset could not be loaded or is missing for ${this.lastSelectedYear ?? ''}.`;
           this.ready = false;
           this.cdr.markForCheck();
           return;
@@ -345,7 +348,7 @@ export class AppComponent implements OnInit {
         if (!dataset) {
           this.ready = false;
           this.isLoadingDataset = false; // stream delivered empty/undefined
-          this.errorMessage = `Dataset could not be loaded or is missing for ${this.currentYear}.`;
+          this.errorMessage = `Dataset could not be loaded or is missing for ${this.lastSelectedYear}.`;
           console.warn('[app] dataset$ emitted empty/undefined dataset');
           this.cdr.markForCheck();
           return;
@@ -452,12 +455,17 @@ export class AppComponent implements OnInit {
         const yrNum = Number(yr);
         console.log('[app] year$ emitted →', yrNum);
         // Update current selection and clear stale dataset/computed so old-year visuals don't render
-        this.currentYear = yrNum;
+        this.lastSelectedYear = yrNum;
         this.latestDataset = null;
         this.store.dispatch(setDataset({ dataset: null } as any));
         this.store.dispatch(setComputed({ computed: {} } as any));
         this.ready = false;
         this.resetAllStateModesToActual();
+        // Permit re-attempts for this year and drop any mismatched in-flight load
+        this.serviceLoadAttempts.delete(yrNum);
+        if (this.inFlightLoad && this.inFlightLoad.year !== yrNum) {
+          this.inFlightLoad = null;
+        }
         // If dataset missing or mismatched, try to kick a load (without spamming)
         const dsYear = this.latestDataset?.meta?.year ?? this.latestDataset?.year;
         const hasDatasetForYear = dsYear === yrNum;
@@ -529,8 +537,17 @@ export class AppComponent implements OnInit {
           console.warn('[app] statewideWinner is empty after compute(); check AllocationService statewide logic.');
         }
 
-        // Now safe to render children with computed data
-        this.ready = true;
+        // Now safe to render children only if there is real computed data
+        const hasComputed =
+          !!(this.perDistrictWinner && Object.keys(this.perDistrictWinner).length) ||
+          !!(this.statewideWinner && Object.keys(this.statewideWinner).length) ||
+          !!(this.evByState && Object.keys(this.evByState).length);
+
+        this.ready = hasComputed;
+        if (!hasComputed) {
+          // Surface/keep a clear message when nothing is available for the selected year
+          this.errorMessage ??= `No dataset found for ${this.lastSelectedYear ?? ''}.`;
+        }
         this.cdr.markForCheck();
       });
 
@@ -554,12 +571,20 @@ export class AppComponent implements OnInit {
       console.log('[app] skip service load; already in-flight for', year);
       return;
     }
-    if (this.serviceLoadAttempts.has(year)) {
-      console.log('[app] skip service load; already attempted for', year);
+    // Resolve the year based on dropdown selection if the argument is malformed
+    const effectiveYear = Number.isFinite(+year) ? +year : (this.lastSelectedYear ?? this.pendingYear ?? 0);
+    if (!effectiveYear) {
+      console.warn('[app] no valid year available for dataset load');
       return;
     }
-    // Resolve the year based on dropdown selection if the argument is malformed
-    const effectiveYear = Number.isFinite(+year) ? +year : Number(this.currentYear) || new Date().getFullYear();
+    // Short cooldown (2500ms) so switching away/back can retry loads
+    const now = Date.now();
+    const last = this.lastAttemptTs[effectiveYear];
+    if (last && (now - last) < 2500) {
+      console.log('[app] skip service load; attempted recently for', effectiveYear);
+      return;
+    }
+    this.lastAttemptTs[effectiveYear] = now;
     this.serviceLoadAttempts.add(effectiveYear);
     this.inFlightLoad = { year: effectiveYear, startedAt: Date.now() };
     console.warn('[app] attempting DataService load for year', effectiveYear);
@@ -642,7 +667,7 @@ export class AppComponent implements OnInit {
       this.latestOverrides = {};
       this.ready = false;
       // Update current selection and clear dataset/computed to avoid stale renders
-      this.currentYear = year;
+      this.lastSelectedYear = year;
       this.latestDataset = null;
       this.store.dispatch(setDataset({ dataset: null } as any));
       this.store.dispatch(setComputed({ computed: {} } as any));
@@ -650,7 +675,11 @@ export class AppComponent implements OnInit {
       // Mark loading & remember which year we're waiting on
       this.isLoadingDataset = true;
       this.pendingYear = year;
-
+      // Permit re-attempts and drop any in-flight request for a different year
+      this.serviceLoadAttempts.delete(Number(year));
+      if (this.inFlightLoad && this.inFlightLoad.year !== Number(year)) {
+        this.inFlightLoad = null;
+      }
       // Kick the store/effects
       this.store.dispatch(setYear({ year } as any));
 
@@ -866,7 +895,7 @@ export class AppComponent implements OnInit {
 
   // Manual debug helper (call from DevTools): window.appDebugReload(2024)
   public appDebugReload = (year?: number) => {
-    const y = Number(year ?? this.currentYear ?? this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
+    const y = Number(year ?? this.lastSelectedYear ?? this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
     console.warn('[app] manual reload requested for year', y);
     this.store.dispatch(setYear({ year: y } as any));
     this.tryLoadDatasetViaService(y);
@@ -878,10 +907,13 @@ export class AppComponent implements OnInit {
     const fromMeta = meta.districtTopoUrl || meta.topoUrl || meta.districtsTopo;
     if (fromMeta) return fromMeta;
 
-    // Fall back to a year-specific default like `assets/geo/us-cds-2024-topo.json`
-    const yr = (this.latestDataset?.meta?.year ?? this.latestDataset?.year ?? new Date().getFullYear());
-    const y = Number.isFinite(yr as number) ? (yr as number) : new Date().getFullYear();
-    return `assets/geo/us-cds-${y}-topo.json`;
+    // Use dropdown/store-selected year if available; otherwise dataset year; never assume system year
+    const y = (this.pendingYear ?? this.lastSelectedYear ?? this.latestDataset?.meta?.year ?? this.latestDataset?.year) as number | undefined;
+    if (!y) {
+      console.warn('[app] No year selected for topo URL; falling back to a safe default');
+      return 'assets/geo/us-cds-2024-topo.json';
+    }
+    return `assets/geo/us-cds-${Number(y)}-topo.json`;
   }
 
   // Expose the states TopoJSON URL for the proportional map

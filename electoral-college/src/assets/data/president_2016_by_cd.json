@@ -1,0 +1,4352 @@
+[
+  {
+    "district": "AK-AL",
+    "state": "AK",
+    "demVotes": 116454,
+    "gopVotes": 163387,
+    "totalVotes": 309407,
+    "demPct": 37.64,
+    "gopPct": 52.81,
+    "margin": -15.17
+  },
+  {
+    "district": "AL-01",
+    "state": "AL",
+    "demVotes": 103364,
+    "gopVotes": 192634,
+    "totalVotes": 303478,
+    "demPct": 34.06,
+    "gopPct": 63.48,
+    "margin": -29.42
+  },
+  {
+    "district": "AL-02",
+    "state": "AL",
+    "demVotes": 94299,
+    "gopVotes": 185505,
+    "totalVotes": 285664,
+    "demPct": 33.01,
+    "gopPct": 64.94,
+    "margin": -31.93
+  },
+  {
+    "district": "AL-03",
+    "state": "AL",
+    "demVotes": 93300,
+    "gopVotes": 188477,
+    "totalVotes": 288776,
+    "demPct": 32.31,
+    "gopPct": 65.27,
+    "margin": -32.96
+  },
+  {
+    "district": "AL-04",
+    "state": "AL",
+    "demVotes": 50722,
+    "gopVotes": 233661,
+    "totalVotes": 290726,
+    "demPct": 17.45,
+    "gopPct": 80.37,
+    "margin": -62.92
+  },
+  {
+    "district": "AL-05",
+    "state": "AL",
+    "demVotes": 97159,
+    "gopVotes": 200571,
+    "totalVotes": 309937,
+    "demPct": 31.35,
+    "gopPct": 64.71,
+    "margin": -33.36
+  },
+  {
+    "district": "AL-06",
+    "state": "AL",
+    "demVotes": 86116,
+    "gopVotes": 233493,
+    "totalVotes": 329849,
+    "demPct": 26.11,
+    "gopPct": 70.79,
+    "margin": -44.68
+  },
+  {
+    "district": "AL-07",
+    "state": "AL",
+    "demVotes": 204586,
+    "gopVotes": 83915,
+    "totalVotes": 293231,
+    "demPct": 69.77,
+    "gopPct": 28.62,
+    "margin": 41.15
+  },
+  {
+    "district": "AR-01",
+    "state": "AR",
+    "demVotes": 78688,
+    "gopVotes": 169438,
+    "totalVotes": 260717,
+    "demPct": 30.18,
+    "gopPct": 64.99,
+    "margin": -34.81
+  },
+  {
+    "district": "AR-02",
+    "state": "AR",
+    "demVotes": 127883,
+    "gopVotes": 160782,
+    "totalVotes": 306974,
+    "demPct": 41.66,
+    "gopPct": 52.38,
+    "margin": -10.72
+  },
+  {
+    "district": "AR-03",
+    "state": "AR",
+    "demVotes": 89081,
+    "gopVotes": 180921,
+    "totalVotes": 292163,
+    "demPct": 30.49,
+    "gopPct": 61.92,
+    "margin": -31.43
+  },
+  {
+    "district": "AR-04",
+    "state": "AR",
+    "demVotes": 84842,
+    "gopVotes": 173731,
+    "totalVotes": 270781,
+    "demPct": 31.33,
+    "gopPct": 64.16,
+    "margin": -32.83
+  },
+  {
+    "district": "AZ-01",
+    "state": "AZ",
+    "demVotes": 132874,
+    "gopVotes": 135928,
+    "totalVotes": 284973,
+    "demPct": 46.63,
+    "gopPct": 47.7,
+    "margin": -1.07
+  },
+  {
+    "district": "AZ-02",
+    "state": "AZ",
+    "demVotes": 156676,
+    "gopVotes": 141196,
+    "totalVotes": 315839,
+    "demPct": 49.61,
+    "gopPct": 44.71,
+    "margin": 4.9
+  },
+  {
+    "district": "AZ-03",
+    "state": "AZ",
+    "demVotes": 130466,
+    "gopVotes": 67952,
+    "totalVotes": 208934,
+    "demPct": 62.44,
+    "gopPct": 32.52,
+    "margin": 29.92
+  },
+  {
+    "district": "AZ-04",
+    "state": "AZ",
+    "demVotes": 82192,
+    "gopVotes": 202043,
+    "totalVotes": 298483,
+    "demPct": 27.54,
+    "gopPct": 67.69,
+    "margin": -40.15
+  },
+  {
+    "district": "AZ-05",
+    "state": "AZ",
+    "demVotes": 121280,
+    "gopVotes": 191432,
+    "totalVotes": 332093,
+    "demPct": 36.52,
+    "gopPct": 57.64,
+    "margin": -21.12
+  },
+  {
+    "district": "AZ-06",
+    "state": "AZ",
+    "demVotes": 143571,
+    "gopVotes": 177332,
+    "totalVotes": 338331,
+    "demPct": 42.44,
+    "gopPct": 52.41,
+    "margin": -9.97
+  },
+  {
+    "district": "AZ-07",
+    "state": "AZ",
+    "demVotes": 117958,
+    "gopVotes": 37232,
+    "totalVotes": 164399,
+    "demPct": 71.75,
+    "gopPct": 22.65,
+    "margin": 49.1
+  },
+  {
+    "district": "AZ-08",
+    "state": "AZ",
+    "demVotes": 120992,
+    "gopVotes": 190163,
+    "totalVotes": 327325,
+    "demPct": 36.96,
+    "gopPct": 58.1,
+    "margin": -21.14
+  },
+  {
+    "district": "AZ-09",
+    "state": "AZ",
+    "demVotes": 155158,
+    "gopVotes": 109123,
+    "totalVotes": 283863,
+    "demPct": 54.66,
+    "gopPct": 38.44,
+    "margin": 16.22
+  },
+  {
+    "district": "CA-01",
+    "state": "CA",
+    "demVotes": 114727,
+    "gopVotes": 176358,
+    "totalVotes": 313968,
+    "demPct": 36.54,
+    "gopPct": 56.17,
+    "margin": -19.63
+  },
+  {
+    "district": "CA-02",
+    "state": "CA",
+    "demVotes": 238157,
+    "gopVotes": 80545,
+    "totalVotes": 344971,
+    "demPct": 69.04,
+    "gopPct": 23.35,
+    "margin": 45.69
+  },
+  {
+    "district": "CA-03",
+    "state": "CA",
+    "demVotes": 138882,
+    "gopVotes": 105860,
+    "totalVotes": 262086,
+    "demPct": 52.99,
+    "gopPct": 40.39,
+    "margin": 12.6
+  },
+  {
+    "district": "CA-04",
+    "state": "CA",
+    "demVotes": 138790,
+    "gopVotes": 190924,
+    "totalVotes": 353388,
+    "demPct": 39.27,
+    "gopPct": 54.03,
+    "margin": -14.76
+  },
+  {
+    "district": "CA-05",
+    "state": "CA",
+    "demVotes": 210950,
+    "gopVotes": 74088,
+    "totalVotes": 305052,
+    "demPct": 69.15,
+    "gopPct": 24.29,
+    "margin": 44.86
+  },
+  {
+    "district": "CA-06",
+    "state": "CA",
+    "demVotes": 168687,
+    "gopVotes": 59549,
+    "totalVotes": 243910,
+    "demPct": 69.16,
+    "gopPct": 24.41,
+    "margin": 44.75
+  },
+  {
+    "district": "CA-07",
+    "state": "CA",
+    "demVotes": 159066,
+    "gopVotes": 124249,
+    "totalVotes": 304118,
+    "demPct": 52.3,
+    "gopPct": 40.86,
+    "margin": 11.44
+  },
+  {
+    "district": "CA-08",
+    "state": "CA",
+    "demVotes": 92234,
+    "gopVotes": 127464,
+    "totalVotes": 232835,
+    "demPct": 39.61,
+    "gopPct": 54.74,
+    "margin": -15.13
+  },
+  {
+    "district": "CA-09",
+    "state": "CA",
+    "demVotes": 134719,
+    "gopVotes": 90484,
+    "totalVotes": 238191,
+    "demPct": 56.56,
+    "gopPct": 37.99,
+    "margin": 18.57
+  },
+  {
+    "district": "CA-10",
+    "state": "CA",
+    "demVotes": 116335,
+    "gopVotes": 109145,
+    "totalVotes": 239680,
+    "demPct": 48.54,
+    "gopPct": 45.54,
+    "margin": 3
+  },
+  {
+    "district": "CA-11",
+    "state": "CA",
+    "demVotes": 223559,
+    "gopVotes": 70869,
+    "totalVotes": 312568,
+    "demPct": 71.52,
+    "gopPct": 22.67,
+    "margin": 48.85
+  },
+  {
+    "district": "CA-12",
+    "state": "CA",
+    "demVotes": 309221,
+    "gopVotes": 31158,
+    "totalVotes": 358774,
+    "demPct": 86.19,
+    "gopPct": 8.68,
+    "margin": 77.51
+  },
+  {
+    "district": "CA-13",
+    "state": "CA",
+    "demVotes": 291926,
+    "gopVotes": 22743,
+    "totalVotes": 334194,
+    "demPct": 87.35,
+    "gopPct": 6.81,
+    "margin": 80.54
+  },
+  {
+    "district": "CA-14",
+    "state": "CA",
+    "demVotes": 229008,
+    "gopVotes": 54229,
+    "totalVotes": 297743,
+    "demPct": 76.91,
+    "gopPct": 18.21,
+    "margin": 58.7
+  },
+  {
+    "district": "CA-15",
+    "state": "CA",
+    "demVotes": 198964,
+    "gopVotes": 68808,
+    "totalVotes": 284536,
+    "demPct": 69.93,
+    "gopPct": 24.18,
+    "margin": 45.75
+  },
+  {
+    "district": "CA-16",
+    "state": "CA",
+    "demVotes": 98504,
+    "gopVotes": 61813,
+    "totalVotes": 169964,
+    "demPct": 57.96,
+    "gopPct": 36.37,
+    "margin": 21.59
+  },
+  {
+    "district": "CA-17",
+    "state": "CA",
+    "demVotes": 183801,
+    "gopVotes": 50926,
+    "totalVotes": 248695,
+    "demPct": 73.91,
+    "gopPct": 20.48,
+    "margin": 53.43
+  },
+  {
+    "district": "CA-18",
+    "state": "CA",
+    "demVotes": 246015,
+    "gopVotes": 67808,
+    "totalVotes": 335138,
+    "demPct": 73.41,
+    "gopPct": 20.23,
+    "margin": 53.18
+  },
+  {
+    "district": "CA-19",
+    "state": "CA",
+    "demVotes": 187828,
+    "gopVotes": 55371,
+    "totalVotes": 257624,
+    "demPct": 72.91,
+    "gopPct": 21.49,
+    "margin": 51.42
+  },
+  {
+    "district": "CA-20",
+    "state": "CA",
+    "demVotes": 180486,
+    "gopVotes": 59573,
+    "totalVotes": 256538,
+    "demPct": 70.35,
+    "gopPct": 23.22,
+    "margin": 47.13
+  },
+  {
+    "district": "CA-21",
+    "state": "CA",
+    "demVotes": 73773,
+    "gopVotes": 52972,
+    "totalVotes": 133544,
+    "demPct": 55.24,
+    "gopPct": 39.67,
+    "margin": 15.57
+  },
+  {
+    "district": "CA-22",
+    "state": "CA",
+    "demVotes": 102292,
+    "gopVotes": 125089,
+    "totalVotes": 240137,
+    "demPct": 42.6,
+    "gopPct": 52.09,
+    "margin": -9.49
+  },
+  {
+    "district": "CA-23",
+    "state": "CA",
+    "demVotes": 88314,
+    "gopVotes": 142351,
+    "totalVotes": 244864,
+    "demPct": 36.07,
+    "gopPct": 58.13,
+    "margin": -22.06
+  },
+  {
+    "district": "CA-24",
+    "state": "CA",
+    "demVotes": 176979,
+    "gopVotes": 113887,
+    "totalVotes": 312160,
+    "demPct": 56.69,
+    "gopPct": 36.48,
+    "margin": 20.21
+  },
+  {
+    "district": "CA-25",
+    "state": "CA",
+    "demVotes": 137491,
+    "gopVotes": 119249,
+    "totalVotes": 273218,
+    "demPct": 50.32,
+    "gopPct": 43.65,
+    "margin": 6.67
+  },
+  {
+    "district": "CA-26",
+    "state": "CA",
+    "demVotes": 169083,
+    "gopVotes": 105259,
+    "totalVotes": 292232,
+    "demPct": 57.86,
+    "gopPct": 36.02,
+    "margin": 21.84
+  },
+  {
+    "district": "CA-27",
+    "state": "CA",
+    "demVotes": 174544,
+    "gopVotes": 74984,
+    "totalVotes": 264466,
+    "demPct": 66,
+    "gopPct": 28.35,
+    "margin": 37.65
+  },
+  {
+    "district": "CA-28",
+    "state": "CA",
+    "demVotes": 208645,
+    "gopVotes": 64607,
+    "totalVotes": 289254,
+    "demPct": 72.13,
+    "gopPct": 22.34,
+    "margin": 49.79
+  },
+  {
+    "district": "CA-29",
+    "state": "CA",
+    "demVotes": 152517,
+    "gopVotes": 32963,
+    "totalVotes": 196196,
+    "demPct": 77.74,
+    "gopPct": 16.8,
+    "margin": 60.94
+  },
+  {
+    "district": "CA-30",
+    "state": "CA",
+    "demVotes": 209149,
+    "gopVotes": 77701,
+    "totalVotes": 302805,
+    "demPct": 69.07,
+    "gopPct": 25.66,
+    "margin": 43.41
+  },
+  {
+    "district": "CA-31",
+    "state": "CA",
+    "demVotes": 131960,
+    "gopVotes": 83701,
+    "totalVotes": 228825,
+    "demPct": 57.67,
+    "gopPct": 36.58,
+    "margin": 21.09
+  },
+  {
+    "district": "CA-32",
+    "state": "CA",
+    "demVotes": 146459,
+    "gopVotes": 60921,
+    "totalVotes": 220046,
+    "demPct": 66.56,
+    "gopPct": 27.69,
+    "margin": 38.87
+  },
+  {
+    "district": "CA-33",
+    "state": "CA",
+    "demVotes": 239982,
+    "gopVotes": 93706,
+    "totalVotes": 353897,
+    "demPct": 67.81,
+    "gopPct": 26.48,
+    "margin": 41.33
+  },
+  {
+    "district": "CA-34",
+    "state": "CA",
+    "demVotes": 154259,
+    "gopVotes": 19784,
+    "totalVotes": 184601,
+    "demPct": 83.56,
+    "gopPct": 10.72,
+    "margin": 72.84
+  },
+  {
+    "district": "CA-35",
+    "state": "CA",
+    "demVotes": 127757,
+    "gopVotes": 50822,
+    "totalVotes": 188611,
+    "demPct": 67.74,
+    "gopPct": 26.95,
+    "margin": 40.79
+  },
+  {
+    "district": "CA-36",
+    "state": "CA",
+    "demVotes": 123795,
+    "gopVotes": 103051,
+    "totalVotes": 237370,
+    "demPct": 52.15,
+    "gopPct": 43.41,
+    "margin": 8.74
+  },
+  {
+    "district": "CA-37",
+    "state": "CA",
+    "demVotes": 236621,
+    "gopVotes": 26608,
+    "totalVotes": 276134,
+    "demPct": 85.69,
+    "gopPct": 9.64,
+    "margin": 76.05
+  },
+  {
+    "district": "CA-38",
+    "state": "CA",
+    "demVotes": 166224,
+    "gopVotes": 68033,
+    "totalVotes": 248224,
+    "demPct": 66.97,
+    "gopPct": 27.41,
+    "margin": 39.56
+  },
+  {
+    "district": "CA-39",
+    "state": "CA",
+    "demVotes": 140230,
+    "gopVotes": 116782,
+    "totalVotes": 272471,
+    "demPct": 51.47,
+    "gopPct": 42.86,
+    "margin": 8.61
+  },
+  {
+    "district": "CA-40",
+    "state": "CA",
+    "demVotes": 135472,
+    "gopVotes": 21077,
+    "totalVotes": 164714,
+    "demPct": 82.25,
+    "gopPct": 12.8,
+    "margin": 69.45
+  },
+  {
+    "district": "CA-41",
+    "state": "CA",
+    "demVotes": 126197,
+    "gopVotes": 68526,
+    "totalVotes": 206961,
+    "demPct": 60.98,
+    "gopPct": 33.11,
+    "margin": 27.87
+  },
+  {
+    "district": "CA-42",
+    "state": "CA",
+    "demVotes": 111103,
+    "gopVotes": 143175,
+    "totalVotes": 268305,
+    "demPct": 41.41,
+    "gopPct": 53.36,
+    "margin": -11.95
+  },
+  {
+    "district": "CA-43",
+    "state": "CA",
+    "demVotes": 183434,
+    "gopVotes": 39039,
+    "totalVotes": 234060,
+    "demPct": 78.37,
+    "gopPct": 16.68,
+    "margin": 61.69
+  },
+  {
+    "district": "CA-44",
+    "state": "CA",
+    "demVotes": 164251,
+    "gopVotes": 24261,
+    "totalVotes": 197802,
+    "demPct": 83.04,
+    "gopPct": 12.27,
+    "margin": 70.77
+  },
+  {
+    "district": "CA-45",
+    "state": "CA",
+    "demVotes": 162449,
+    "gopVotes": 144713,
+    "totalVotes": 325967,
+    "demPct": 49.84,
+    "gopPct": 44.39,
+    "margin": 5.45
+  },
+  {
+    "district": "CA-46",
+    "state": "CA",
+    "demVotes": 119762,
+    "gopVotes": 50403,
+    "totalVotes": 180750,
+    "demPct": 66.26,
+    "gopPct": 27.89,
+    "margin": 38.37
+  },
+  {
+    "district": "CA-47",
+    "state": "CA",
+    "demVotes": 161743,
+    "gopVotes": 80162,
+    "totalVotes": 258320,
+    "demPct": 62.61,
+    "gopPct": 31.03,
+    "margin": 31.58
+  },
+  {
+    "district": "CA-48",
+    "state": "CA",
+    "demVotes": 152035,
+    "gopVotes": 146595,
+    "totalVotes": 317328,
+    "demPct": 47.91,
+    "gopPct": 46.2,
+    "margin": 1.71
+  },
+  {
+    "district": "CA-49",
+    "state": "CA",
+    "demVotes": 159081,
+    "gopVotes": 135576,
+    "totalVotes": 314011,
+    "demPct": 50.66,
+    "gopPct": 43.18,
+    "margin": 7.48
+  },
+  {
+    "district": "CA-50",
+    "state": "CA",
+    "demVotes": 115864,
+    "gopVotes": 159822,
+    "totalVotes": 292878,
+    "demPct": 39.56,
+    "gopPct": 54.57,
+    "margin": -15.01
+  },
+  {
+    "district": "CA-51",
+    "state": "CA",
+    "demVotes": 147603,
+    "gopVotes": 46825,
+    "totalVotes": 205437,
+    "demPct": 71.85,
+    "gopPct": 22.79,
+    "margin": 49.06
+  },
+  {
+    "district": "CA-52",
+    "state": "CA",
+    "demVotes": 191325,
+    "gopVotes": 117057,
+    "totalVotes": 329258,
+    "demPct": 58.11,
+    "gopPct": 35.55,
+    "margin": 22.56
+  },
+  {
+    "district": "CA-53",
+    "state": "CA",
+    "demVotes": 200237,
+    "gopVotes": 91822,
+    "totalVotes": 310373,
+    "demPct": 64.51,
+    "gopPct": 29.58,
+    "margin": 34.93
+  },
+  {
+    "district": "CO-01",
+    "state": "CO",
+    "demVotes": 277790,
+    "gopVotes": 93486,
+    "totalVotes": 402453,
+    "demPct": 69.02,
+    "gopPct": 23.23,
+    "margin": 45.79
+  },
+  {
+    "district": "CO-02",
+    "state": "CO",
+    "demVotes": 264966,
+    "gopVotes": 164769,
+    "totalVotes": 471464,
+    "demPct": 56.2,
+    "gopPct": 34.95,
+    "margin": 21.25
+  },
+  {
+    "district": "CO-03",
+    "state": "CO",
+    "demVotes": 151057,
+    "gopVotes": 195966,
+    "totalVotes": 377176,
+    "demPct": 40.05,
+    "gopPct": 51.96,
+    "margin": -11.91
+  },
+  {
+    "district": "CO-04",
+    "state": "CO",
+    "demVotes": 137784,
+    "gopVotes": 230945,
+    "totalVotes": 402201,
+    "demPct": 34.26,
+    "gopPct": 57.42,
+    "margin": -23.16
+  },
+  {
+    "district": "CO-05",
+    "state": "CO",
+    "demVotes": 123537,
+    "gopVotes": 212558,
+    "totalVotes": 371829,
+    "demPct": 33.22,
+    "gopPct": 57.17,
+    "margin": -23.95
+  },
+  {
+    "district": "CO-06",
+    "state": "CO",
+    "demVotes": 191099,
+    "gopVotes": 157115,
+    "totalVotes": 380526,
+    "demPct": 50.22,
+    "gopPct": 41.29,
+    "margin": 8.93
+  },
+  {
+    "district": "CO-07",
+    "state": "CO",
+    "demVotes": 192637,
+    "gopVotes": 147645,
+    "totalVotes": 374571,
+    "demPct": 51.43,
+    "gopPct": 39.42,
+    "margin": 12.01
+  },
+  {
+    "district": "CT-01",
+    "state": "CT",
+    "demVotes": 195305,
+    "gopVotes": 119395,
+    "totalVotes": 328774,
+    "demPct": 59.4,
+    "gopPct": 36.32,
+    "margin": 23.08
+  },
+  {
+    "district": "CT-02",
+    "state": "CT",
+    "demVotes": 165799,
+    "gopVotes": 155975,
+    "totalVotes": 340758,
+    "demPct": 48.66,
+    "gopPct": 45.77,
+    "margin": 2.89
+  },
+  {
+    "district": "CT-03",
+    "state": "CT",
+    "demVotes": 179832,
+    "gopVotes": 129968,
+    "totalVotes": 321837,
+    "demPct": 55.88,
+    "gopPct": 40.38,
+    "margin": 15.5
+  },
+  {
+    "district": "CT-04",
+    "state": "CT",
+    "demVotes": 195494,
+    "gopVotes": 119976,
+    "totalVotes": 328198,
+    "demPct": 59.57,
+    "gopPct": 36.56,
+    "margin": 23.01
+  },
+  {
+    "district": "CT-05",
+    "state": "CT",
+    "demVotes": 161142,
+    "gopVotes": 147901,
+    "totalVotes": 322737,
+    "demPct": 49.93,
+    "gopPct": 45.83,
+    "margin": 4.1
+  },
+  {
+    "district": "DE-AL",
+    "state": "DE",
+    "demVotes": 235603,
+    "gopVotes": 185127,
+    "totalVotes": 441590,
+    "demPct": 53.35,
+    "gopPct": 41.92,
+    "margin": 11.43
+  },
+  {
+    "district": "FL-01",
+    "state": "FL",
+    "demVotes": 107063,
+    "gopVotes": 256609,
+    "totalVotes": 380100,
+    "demPct": 28.17,
+    "gopPct": 67.51,
+    "margin": -39.34
+  },
+  {
+    "district": "FL-02",
+    "state": "FL",
+    "demVotes": 108636,
+    "gopVotes": 234991,
+    "totalVotes": 354948,
+    "demPct": 30.61,
+    "gopPct": 66.2,
+    "margin": -35.59
+  },
+  {
+    "district": "FL-03",
+    "state": "FL",
+    "demVotes": 141362,
+    "gopVotes": 197478,
+    "totalVotes": 351688,
+    "demPct": 40.2,
+    "gopPct": 56.15,
+    "margin": -15.95
+  },
+  {
+    "district": "FL-04",
+    "state": "FL",
+    "demVotes": 143675,
+    "gopVotes": 261826,
+    "totalVotes": 421618,
+    "demPct": 34.08,
+    "gopPct": 62.1,
+    "margin": -28.02
+  },
+  {
+    "district": "FL-05",
+    "state": "FL",
+    "demVotes": 191194,
+    "gopVotes": 111892,
+    "totalVotes": 312071,
+    "demPct": 61.27,
+    "gopPct": 35.85,
+    "margin": 25.42
+  },
+  {
+    "district": "FL-06",
+    "state": "FL",
+    "demVotes": 151453,
+    "gopVotes": 215941,
+    "totalVotes": 379804,
+    "demPct": 39.88,
+    "gopPct": 56.86,
+    "margin": -16.98
+  },
+  {
+    "district": "FL-07",
+    "state": "FL",
+    "demVotes": 186658,
+    "gopVotes": 160178,
+    "totalVotes": 363186,
+    "demPct": 51.39,
+    "gopPct": 44.1,
+    "margin": 7.29
+  },
+  {
+    "district": "FL-08",
+    "state": "FL",
+    "demVotes": 151412,
+    "gopVotes": 234648,
+    "totalVotes": 401911,
+    "demPct": 37.67,
+    "gopPct": 58.38,
+    "margin": -20.71
+  },
+  {
+    "district": "FL-09",
+    "state": "FL",
+    "demVotes": 195368,
+    "gopVotes": 149352,
+    "totalVotes": 356530,
+    "demPct": 54.8,
+    "gopPct": 41.89,
+    "margin": 12.91
+  },
+  {
+    "district": "FL-10",
+    "state": "FL",
+    "demVotes": 194934,
+    "gopVotes": 110062,
+    "totalVotes": 315611,
+    "demPct": 61.76,
+    "gopPct": 34.87,
+    "margin": 26.89
+  },
+  {
+    "district": "FL-11",
+    "state": "FL",
+    "demVotes": 133448,
+    "gopVotes": 266256,
+    "totalVotes": 410998,
+    "demPct": 32.47,
+    "gopPct": 64.78,
+    "margin": -32.31
+  },
+  {
+    "district": "FL-12",
+    "state": "FL",
+    "demVotes": 147759,
+    "gopVotes": 218487,
+    "totalVotes": 380357,
+    "demPct": 38.85,
+    "gopPct": 57.44,
+    "margin": -18.59
+  },
+  {
+    "district": "FL-13",
+    "state": "FL",
+    "demVotes": 178892,
+    "gopVotes": 167348,
+    "totalVotes": 360760,
+    "demPct": 49.59,
+    "gopPct": 46.39,
+    "margin": 3.2
+  },
+  {
+    "district": "FL-14",
+    "state": "FL",
+    "demVotes": 188870,
+    "gopVotes": 128797,
+    "totalVotes": 330433,
+    "demPct": 57.16,
+    "gopPct": 38.98,
+    "margin": 18.18
+  },
+  {
+    "district": "FL-15",
+    "state": "FL",
+    "demVotes": 144225,
+    "gopVotes": 177635,
+    "totalVotes": 334518,
+    "demPct": 43.11,
+    "gopPct": 53.1,
+    "margin": -9.99
+  },
+  {
+    "district": "FL-16",
+    "state": "FL",
+    "demVotes": 170442,
+    "gopVotes": 213271,
+    "totalVotes": 396807,
+    "demPct": 42.95,
+    "gopPct": 53.75,
+    "margin": -10.8
+  },
+  {
+    "district": "FL-17",
+    "state": "FL",
+    "demVotes": 123919,
+    "gopVotes": 220156,
+    "totalVotes": 353861,
+    "demPct": 35.02,
+    "gopPct": 62.22,
+    "margin": -27.2
+  },
+  {
+    "district": "FL-18",
+    "state": "FL",
+    "demVotes": 168558,
+    "gopVotes": 203771,
+    "totalVotes": 382474,
+    "demPct": 44.07,
+    "gopPct": 53.28,
+    "margin": -9.21
+  },
+  {
+    "district": "FL-19",
+    "state": "FL",
+    "demVotes": 143001,
+    "gopVotes": 227097,
+    "totalVotes": 381158,
+    "demPct": 37.52,
+    "gopPct": 59.58,
+    "margin": -22.06
+  },
+  {
+    "district": "FL-20",
+    "state": "FL",
+    "demVotes": 231596,
+    "gopVotes": 52251,
+    "totalVotes": 288811,
+    "demPct": 80.19,
+    "gopPct": 18.09,
+    "margin": 62.1
+  },
+  {
+    "district": "FL-21",
+    "state": "FL",
+    "demVotes": 206239,
+    "gopVotes": 137490,
+    "totalVotes": 351661,
+    "demPct": 58.65,
+    "gopPct": 39.1,
+    "margin": 19.55
+  },
+  {
+    "district": "FL-22",
+    "state": "FL",
+    "demVotes": 202355,
+    "gopVotes": 146228,
+    "totalVotes": 356482,
+    "demPct": 56.76,
+    "gopPct": 41.02,
+    "margin": 15.74
+  },
+  {
+    "district": "FL-23",
+    "state": "FL",
+    "demVotes": 209079,
+    "gopVotes": 120967,
+    "totalVotes": 337782,
+    "demPct": 61.9,
+    "gopPct": 35.81,
+    "margin": 26.09
+  },
+  {
+    "district": "FL-24",
+    "state": "FL",
+    "demVotes": 219783,
+    "gopVotes": 40817,
+    "totalVotes": 265174,
+    "demPct": 82.88,
+    "gopPct": 15.39,
+    "margin": 67.49
+  },
+  {
+    "district": "FL-25",
+    "state": "FL",
+    "demVotes": 126668,
+    "gopVotes": 131319,
+    "totalVotes": 264353,
+    "demPct": 47.92,
+    "gopPct": 49.68,
+    "margin": -1.76
+  },
+  {
+    "district": "FL-26",
+    "state": "FL",
+    "demVotes": 164252,
+    "gopVotes": 117205,
+    "totalVotes": 289225,
+    "demPct": 56.79,
+    "gopPct": 40.52,
+    "margin": 16.27
+  },
+  {
+    "district": "FL-27",
+    "state": "FL",
+    "demVotes": 174132,
+    "gopVotes": 115814,
+    "totalVotes": 297564,
+    "demPct": 58.52,
+    "gopPct": 38.92,
+    "margin": 19.6
+  },
+  {
+    "district": "GA-01",
+    "state": "GA",
+    "demVotes": 110190,
+    "gopVotes": 151996,
+    "totalVotes": 269568,
+    "demPct": 40.88,
+    "gopPct": 56.39,
+    "margin": -15.51
+  },
+  {
+    "district": "GA-02",
+    "state": "GA",
+    "demVotes": 136455,
+    "gopVotes": 107361,
+    "totalVotes": 248103,
+    "demPct": 55,
+    "gopPct": 43.27,
+    "margin": 11.73
+  },
+  {
+    "district": "GA-03",
+    "state": "GA",
+    "demVotes": 102155,
+    "gopVotes": 200624,
+    "totalVotes": 311865,
+    "demPct": 32.76,
+    "gopPct": 64.33,
+    "margin": -31.57
+  },
+  {
+    "district": "GA-04",
+    "state": "GA",
+    "demVotes": 224907,
+    "gopVotes": 66433,
+    "totalVotes": 298663,
+    "demPct": 75.3,
+    "gopPct": 22.24,
+    "margin": 53.06
+  },
+  {
+    "district": "GA-05",
+    "state": "GA",
+    "demVotes": 259805,
+    "gopVotes": 36385,
+    "totalVotes": 305754,
+    "demPct": 84.97,
+    "gopPct": 11.9,
+    "margin": 73.07
+  },
+  {
+    "district": "GA-06",
+    "state": "GA",
+    "demVotes": 155077,
+    "gopVotes": 160022,
+    "totalVotes": 331246,
+    "demPct": 46.82,
+    "gopPct": 48.31,
+    "margin": -1.49
+  },
+  {
+    "district": "GA-07",
+    "state": "GA",
+    "demVotes": 132012,
+    "gopVotes": 150845,
+    "totalVotes": 294972,
+    "demPct": 44.75,
+    "gopPct": 51.14,
+    "margin": -6.39
+  },
+  {
+    "district": "GA-08",
+    "state": "GA",
+    "demVotes": 91360,
+    "gopVotes": 168193,
+    "totalVotes": 265514,
+    "demPct": 34.41,
+    "gopPct": 63.35,
+    "margin": -28.94
+  },
+  {
+    "district": "GA-09",
+    "state": "GA",
+    "demVotes": 57468,
+    "gopVotes": 231194,
+    "totalVotes": 297215,
+    "demPct": 19.34,
+    "gopPct": 77.79,
+    "margin": -58.45
+  },
+  {
+    "district": "GA-10",
+    "state": "GA",
+    "demVotes": 112691,
+    "gopVotes": 193030,
+    "totalVotes": 315073,
+    "demPct": 35.77,
+    "gopPct": 61.27,
+    "margin": -25.5
+  },
+  {
+    "district": "GA-11",
+    "state": "GA",
+    "demVotes": 116457,
+    "gopVotes": 198813,
+    "totalVotes": 329615,
+    "demPct": 35.33,
+    "gopPct": 60.32,
+    "margin": -24.99
+  },
+  {
+    "district": "GA-12",
+    "state": "GA",
+    "demVotes": 108937,
+    "gopVotes": 152204,
+    "totalVotes": 267674,
+    "demPct": 40.7,
+    "gopPct": 56.86,
+    "margin": -16.16
+  },
+  {
+    "district": "GA-13",
+    "state": "GA",
+    "demVotes": 213936,
+    "gopVotes": 80157,
+    "totalVotes": 301238,
+    "demPct": 71.02,
+    "gopPct": 26.61,
+    "margin": 44.41
+  },
+  {
+    "district": "GA-14",
+    "state": "GA",
+    "demVotes": 56513,
+    "gopVotes": 191849,
+    "totalVotes": 255872,
+    "demPct": 22.09,
+    "gopPct": 74.98,
+    "margin": -52.89
+  },
+  {
+    "district": "HI-01",
+    "state": "HI",
+    "demVotes": 132009,
+    "gopVotes": 63916,
+    "totalVotes": 209300,
+    "demPct": 63.07,
+    "gopPct": 30.54,
+    "margin": 32.53
+  },
+  {
+    "district": "HI-02",
+    "state": "HI",
+    "demVotes": 134882,
+    "gopVotes": 64931,
+    "totalVotes": 219637,
+    "demPct": 61.41,
+    "gopPct": 29.56,
+    "margin": 31.85
+  },
+  {
+    "district": "IA-01",
+    "state": "IA",
+    "demVotes": 176535,
+    "gopVotes": 190410,
+    "totalVotes": 390934,
+    "demPct": 45.16,
+    "gopPct": 48.71,
+    "margin": -3.55
+  },
+  {
+    "district": "IA-02",
+    "state": "IA",
+    "demVotes": 170796,
+    "gopVotes": 186384,
+    "totalVotes": 379959,
+    "demPct": 44.95,
+    "gopPct": 49.05,
+    "margin": -4.1
+  },
+  {
+    "district": "IA-03",
+    "state": "IA",
+    "demVotes": 181524,
+    "gopVotes": 195740,
+    "totalVotes": 403191,
+    "demPct": 45.02,
+    "gopPct": 48.55,
+    "margin": -3.53
+  },
+  {
+    "district": "IA-04",
+    "state": "IA",
+    "demVotes": 127401,
+    "gopVotes": 231229,
+    "totalVotes": 379900,
+    "demPct": 33.54,
+    "gopPct": 60.87,
+    "margin": -27.33
+  },
+  {
+    "district": "ID-01",
+    "state": "ID",
+    "demVotes": 91284,
+    "gopVotes": 229034,
+    "totalVotes": 359661,
+    "demPct": 25.38,
+    "gopPct": 63.68,
+    "margin": -38.3
+  },
+  {
+    "district": "ID-02",
+    "state": "ID",
+    "demVotes": 98481,
+    "gopVotes": 180021,
+    "totalVotes": 330594,
+    "demPct": 29.79,
+    "gopPct": 54.45,
+    "margin": -24.66
+  },
+  {
+    "district": "IL-01",
+    "state": "IL",
+    "demVotes": 245908,
+    "gopVotes": 69956,
+    "totalVotes": 326175,
+    "demPct": 75.39,
+    "gopPct": 21.45,
+    "margin": 53.94
+  },
+  {
+    "district": "IL-02",
+    "state": "IL",
+    "demVotes": 236726,
+    "gopVotes": 58024,
+    "totalVotes": 303622,
+    "demPct": 77.97,
+    "gopPct": 19.11,
+    "margin": 58.86
+  },
+  {
+    "district": "IL-03",
+    "state": "IL",
+    "demVotes": 157383,
+    "gopVotes": 113779,
+    "totalVotes": 284970,
+    "demPct": 55.23,
+    "gopPct": 39.93,
+    "margin": 15.3
+  },
+  {
+    "district": "IL-04",
+    "state": "IL",
+    "demVotes": 172374,
+    "gopVotes": 27807,
+    "totalVotes": 209931,
+    "demPct": 82.11,
+    "gopPct": 13.25,
+    "margin": 68.86
+  },
+  {
+    "district": "IL-05",
+    "state": "IL",
+    "demVotes": 229937,
+    "gopVotes": 78069,
+    "totalVotes": 326036,
+    "demPct": 70.53,
+    "gopPct": 23.94,
+    "margin": 46.59
+  },
+  {
+    "district": "IL-06",
+    "state": "IL",
+    "demVotes": 177578,
+    "gopVotes": 152909,
+    "totalVotes": 353766,
+    "demPct": 50.2,
+    "gopPct": 43.22,
+    "margin": 6.98
+  },
+  {
+    "district": "IL-07",
+    "state": "IL",
+    "demVotes": 271100,
+    "gopVotes": 28580,
+    "totalVotes": 310159,
+    "demPct": 87.41,
+    "gopPct": 9.21,
+    "margin": 78.2
+  },
+  {
+    "district": "IL-08",
+    "state": "IL",
+    "demVotes": 148233,
+    "gopVotes": 92926,
+    "totalVotes": 255064,
+    "demPct": 58.12,
+    "gopPct": 36.43,
+    "margin": 21.69
+  },
+  {
+    "district": "IL-09",
+    "state": "IL",
+    "demVotes": 238096,
+    "gopVotes": 84456,
+    "totalVotes": 339587,
+    "demPct": 70.11,
+    "gopPct": 24.87,
+    "margin": 45.24
+  },
+  {
+    "district": "IL-10",
+    "state": "IL",
+    "demVotes": 178857,
+    "gopVotes": 94108,
+    "totalVotes": 288303,
+    "demPct": 62.04,
+    "gopPct": 32.64,
+    "margin": 29.4
+  },
+  {
+    "district": "IL-11",
+    "state": "IL",
+    "demVotes": 164632,
+    "gopVotes": 99104,
+    "totalVotes": 279620,
+    "demPct": 58.88,
+    "gopPct": 35.44,
+    "margin": 23.44
+  },
+  {
+    "district": "IL-12",
+    "state": "IL",
+    "demVotes": 126817,
+    "gopVotes": 173693,
+    "totalVotes": 315846,
+    "demPct": 40.15,
+    "gopPct": 54.99,
+    "margin": -14.84
+  },
+  {
+    "district": "IL-13",
+    "state": "IL",
+    "demVotes": 141541,
+    "gopVotes": 159013,
+    "totalVotes": 319979,
+    "demPct": 44.23,
+    "gopPct": 49.69,
+    "margin": -5.46
+  },
+  {
+    "district": "IL-14",
+    "state": "IL",
+    "demVotes": 153989,
+    "gopVotes": 167348,
+    "totalVotes": 343417,
+    "demPct": 44.84,
+    "gopPct": 48.73,
+    "margin": -3.89
+  },
+  {
+    "district": "IL-15",
+    "state": "IL",
+    "demVotes": 78574,
+    "gopVotes": 226605,
+    "totalVotes": 320442,
+    "demPct": 24.52,
+    "gopPct": 70.72,
+    "margin": -46.2
+  },
+  {
+    "district": "IL-16",
+    "state": "IL",
+    "demVotes": 119542,
+    "gopVotes": 173093,
+    "totalVotes": 311988,
+    "demPct": 38.32,
+    "gopPct": 55.48,
+    "margin": -17.16
+  },
+  {
+    "district": "IL-17",
+    "state": "IL",
+    "demVotes": 133999,
+    "gopVotes": 136017,
+    "totalVotes": 287103,
+    "demPct": 46.67,
+    "gopPct": 47.38,
+    "margin": -0.71
+  },
+  {
+    "district": "IL-18",
+    "state": "IL",
+    "demVotes": 115442,
+    "gopVotes": 210529,
+    "totalVotes": 347134,
+    "demPct": 33.26,
+    "gopPct": 60.65,
+    "margin": -27.39
+  },
+  {
+    "district": "IN-01",
+    "state": "IN",
+    "demVotes": 162358,
+    "gopVotes": 124638,
+    "totalVotes": 300283,
+    "demPct": 54.07,
+    "gopPct": 41.51,
+    "margin": 12.56
+  },
+  {
+    "district": "IN-02",
+    "state": "IN",
+    "demVotes": 99496,
+    "gopVotes": 163539,
+    "totalVotes": 275940,
+    "demPct": 36.06,
+    "gopPct": 59.27,
+    "margin": -23.21
+  },
+  {
+    "district": "IN-03",
+    "state": "IN",
+    "demVotes": 87699,
+    "gopVotes": 189587,
+    "totalVotes": 291189,
+    "demPct": 30.12,
+    "gopPct": 65.11,
+    "margin": -34.99
+  },
+  {
+    "district": "IN-04",
+    "state": "IN",
+    "demVotes": 91269,
+    "gopVotes": 194408,
+    "totalVotes": 302381,
+    "demPct": 30.18,
+    "gopPct": 64.29,
+    "margin": -34.11
+  },
+  {
+    "district": "IN-05",
+    "state": "IN",
+    "demVotes": 150095,
+    "gopVotes": 193022,
+    "totalVotes": 363624,
+    "demPct": 41.28,
+    "gopPct": 53.08,
+    "margin": -11.8
+  },
+  {
+    "district": "IN-06",
+    "state": "IN",
+    "demVotes": 82498,
+    "gopVotes": 204129,
+    "totalVotes": 301524,
+    "demPct": 27.36,
+    "gopPct": 67.7,
+    "margin": -40.34
+  },
+  {
+    "district": "IN-07",
+    "state": "IN",
+    "demVotes": 156039,
+    "gopVotes": 95662,
+    "totalVotes": 264389,
+    "demPct": 59.02,
+    "gopPct": 36.18,
+    "margin": 22.84
+  },
+  {
+    "district": "IN-08",
+    "state": "IN",
+    "demVotes": 92891,
+    "gopVotes": 194319,
+    "totalVotes": 300787,
+    "demPct": 30.88,
+    "gopPct": 64.6,
+    "margin": -33.72
+  },
+  {
+    "district": "IN-09",
+    "state": "IN",
+    "demVotes": 110858,
+    "gopVotes": 198117,
+    "totalVotes": 324509,
+    "demPct": 34.16,
+    "gopPct": 61.05,
+    "margin": -26.89
+  },
+  {
+    "district": "KS-01",
+    "state": "KS",
+    "demVotes": 64389,
+    "gopVotes": 183448,
+    "totalVotes": 264764,
+    "demPct": 24.32,
+    "gopPct": 69.29,
+    "margin": -44.97
+  },
+  {
+    "district": "KS-02",
+    "state": "KS",
+    "demVotes": 110596,
+    "gopVotes": 165000,
+    "totalVotes": 295657,
+    "demPct": 37.41,
+    "gopPct": 55.81,
+    "margin": -18.4
+  },
+  {
+    "district": "KS-03",
+    "state": "KS",
+    "demVotes": 161479,
+    "gopVotes": 157304,
+    "totalVotes": 341967,
+    "demPct": 47.22,
+    "gopPct": 46,
+    "margin": 1.22
+  },
+  {
+    "district": "KS-04",
+    "state": "KS",
+    "demVotes": 90541,
+    "gopVotes": 165266,
+    "totalVotes": 274547,
+    "demPct": 32.98,
+    "gopPct": 60.2,
+    "margin": -27.22
+  },
+  {
+    "district": "KY-01",
+    "state": "KY",
+    "demVotes": 74179,
+    "gopVotes": 224657,
+    "totalVotes": 310299,
+    "demPct": 23.91,
+    "gopPct": 72.4,
+    "margin": -48.49
+  },
+  {
+    "district": "KY-02",
+    "state": "KY",
+    "demVotes": 89563,
+    "gopVotes": 219152,
+    "totalVotes": 324512,
+    "demPct": 27.6,
+    "gopPct": 67.53,
+    "margin": -39.93
+  },
+  {
+    "district": "KY-03",
+    "state": "KY",
+    "demVotes": 186549,
+    "gopVotes": 135714,
+    "totalVotes": 340043,
+    "demPct": 54.86,
+    "gopPct": 39.91,
+    "margin": 14.95
+  },
+  {
+    "district": "KY-04",
+    "state": "KY",
+    "demVotes": 98664,
+    "gopVotes": 219749,
+    "totalVotes": 337149,
+    "demPct": 29.26,
+    "gopPct": 65.18,
+    "margin": -35.92
+  },
+  {
+    "district": "KY-05",
+    "state": "KY",
+    "demVotes": 48628,
+    "gopVotes": 221558,
+    "totalVotes": 278383,
+    "demPct": 17.47,
+    "gopPct": 79.59,
+    "margin": -62.12
+  },
+  {
+    "district": "KY-06",
+    "state": "KY",
+    "demVotes": 131271,
+    "gopVotes": 182141,
+    "totalVotes": 333012,
+    "demPct": 39.42,
+    "gopPct": 54.7,
+    "margin": -15.28
+  },
+  {
+    "district": "LA-01",
+    "state": "LA",
+    "demVotes": 95169,
+    "gopVotes": 244907,
+    "totalVotes": 356482,
+    "demPct": 26.7,
+    "gopPct": 68.7,
+    "margin": -42
+  },
+  {
+    "district": "LA-02",
+    "state": "LA",
+    "demVotes": 247490,
+    "gopVotes": 73779,
+    "totalVotes": 331702,
+    "demPct": 74.61,
+    "gopPct": 22.24,
+    "margin": 52.37
+  },
+  {
+    "district": "LA-03",
+    "state": "LA",
+    "demVotes": 100241,
+    "gopVotes": 231017,
+    "totalVotes": 343025,
+    "demPct": 29.22,
+    "gopPct": 67.35,
+    "margin": -38.13
+  },
+  {
+    "district": "LA-04",
+    "state": "LA",
+    "demVotes": 116599,
+    "gopVotes": 192977,
+    "totalVotes": 318462,
+    "demPct": 36.61,
+    "gopPct": 60.6,
+    "margin": -23.99
+  },
+  {
+    "district": "LA-05",
+    "state": "LA",
+    "demVotes": 110259,
+    "gopVotes": 205258,
+    "totalVotes": 323409,
+    "demPct": 34.09,
+    "gopPct": 63.47,
+    "margin": -29.38
+  },
+  {
+    "district": "LA-06",
+    "state": "LA",
+    "demVotes": 110395,
+    "gopVotes": 230700,
+    "totalVotes": 355951,
+    "demPct": 31.01,
+    "gopPct": 64.81,
+    "margin": -33.8
+  },
+  {
+    "district": "MA-01",
+    "state": "MA",
+    "demVotes": 194036,
+    "gopVotes": 123953,
+    "totalVotes": 339326,
+    "demPct": 57.18,
+    "gopPct": 36.53,
+    "margin": 20.65
+  },
+  {
+    "district": "MA-02",
+    "state": "MA",
+    "demVotes": 197492,
+    "gopVotes": 129437,
+    "totalVotes": 351423,
+    "demPct": 56.2,
+    "gopPct": 36.83,
+    "margin": 19.37
+  },
+  {
+    "district": "MA-03",
+    "state": "MA",
+    "demVotes": 202952,
+    "gopVotes": 123347,
+    "totalVotes": 348563,
+    "demPct": 58.23,
+    "gopPct": 35.39,
+    "margin": 22.84
+  },
+  {
+    "district": "MA-04",
+    "state": "MA",
+    "demVotes": 225976,
+    "gopVotes": 133705,
+    "totalVotes": 381767,
+    "demPct": 59.19,
+    "gopPct": 35.02,
+    "margin": 24.17
+  },
+  {
+    "district": "MA-05",
+    "state": "MA",
+    "demVotes": 258908,
+    "gopVotes": 95922,
+    "totalVotes": 373498,
+    "demPct": 69.32,
+    "gopPct": 25.68,
+    "margin": 43.64
+  },
+  {
+    "district": "MA-06",
+    "state": "MA",
+    "demVotes": 224858,
+    "gopVotes": 153244,
+    "totalVotes": 401046,
+    "demPct": 56.07,
+    "gopPct": 38.21,
+    "margin": 17.86
+  },
+  {
+    "district": "MA-07",
+    "state": "MA",
+    "demVotes": 254037,
+    "gopVotes": 36018,
+    "totalVotes": 301939,
+    "demPct": 84.14,
+    "gopPct": 11.93,
+    "margin": 72.21
+  },
+  {
+    "district": "MA-08",
+    "state": "MA",
+    "demVotes": 231356,
+    "gopVotes": 131624,
+    "totalVotes": 382917,
+    "demPct": 60.42,
+    "gopPct": 34.37,
+    "margin": 26.05
+  },
+  {
+    "district": "MA-09",
+    "state": "MA",
+    "demVotes": 205581,
+    "gopVotes": 163643,
+    "totalVotes": 391289,
+    "demPct": 52.54,
+    "gopPct": 41.82,
+    "margin": 10.72
+  },
+  {
+    "district": "MD-01",
+    "state": "MD",
+    "demVotes": 122338,
+    "gopVotes": 226963,
+    "totalVotes": 366231,
+    "demPct": 33.4,
+    "gopPct": 61.97,
+    "margin": -28.57
+  },
+  {
+    "district": "MD-02",
+    "state": "MD",
+    "demVotes": 189471,
+    "gopVotes": 112551,
+    "totalVotes": 315467,
+    "demPct": 60.06,
+    "gopPct": 35.68,
+    "margin": 24.38
+  },
+  {
+    "district": "MD-03",
+    "state": "MD",
+    "demVotes": 215542,
+    "gopVotes": 110772,
+    "totalVotes": 343410,
+    "demPct": 62.77,
+    "gopPct": 32.26,
+    "margin": 30.51
+  },
+  {
+    "district": "MD-04",
+    "state": "MD",
+    "demVotes": 250929,
+    "gopVotes": 64074,
+    "totalVotes": 325081,
+    "demPct": 77.19,
+    "gopPct": 19.71,
+    "margin": 57.48
+  },
+  {
+    "district": "MD-05",
+    "state": "MD",
+    "demVotes": 233109,
+    "gopVotes": 116816,
+    "totalVotes": 363617,
+    "demPct": 64.11,
+    "gopPct": 32.13,
+    "margin": 31.98
+  },
+  {
+    "district": "MD-06",
+    "state": "MD",
+    "demVotes": 186289,
+    "gopVotes": 135683,
+    "totalVotes": 337138,
+    "demPct": 55.26,
+    "gopPct": 40.25,
+    "margin": 15.01
+  },
+  {
+    "district": "MD-07",
+    "state": "MD",
+    "demVotes": 243433,
+    "gopVotes": 64926,
+    "totalVotes": 321292,
+    "demPct": 75.77,
+    "gopPct": 20.21,
+    "margin": 55.56
+  },
+  {
+    "district": "MD-08",
+    "state": "MD",
+    "demVotes": 236817,
+    "gopVotes": 111385,
+    "totalVotes": 364411,
+    "demPct": 64.99,
+    "gopPct": 30.57,
+    "margin": 34.42
+  },
+  {
+    "district": "ME-01",
+    "state": "ME",
+    "demVotes": 212773,
+    "gopVotes": 154425,
+    "totalVotes": 393343,
+    "demPct": 54.09,
+    "gopPct": 39.26,
+    "margin": 14.83
+  },
+  {
+    "district": "ME-02",
+    "state": "ME",
+    "demVotes": 144962,
+    "gopVotes": 181168,
+    "totalVotes": 352341,
+    "demPct": 41.14,
+    "gopPct": 51.42,
+    "margin": -10.28
+  },
+  {
+    "district": "MI-01",
+    "state": "MI",
+    "demVotes": 133237,
+    "gopVotes": 210822,
+    "totalVotes": 364131,
+    "demPct": 36.59,
+    "gopPct": 57.9,
+    "margin": -21.31
+  },
+  {
+    "district": "MI-02",
+    "state": "MI",
+    "demVotes": 132462,
+    "gopVotes": 193198,
+    "totalVotes": 346505,
+    "demPct": 38.23,
+    "gopPct": 55.76,
+    "margin": -17.53
+  },
+  {
+    "district": "MI-03",
+    "state": "MI",
+    "demVotes": 147330,
+    "gopVotes": 180344,
+    "totalVotes": 349490,
+    "demPct": 42.16,
+    "gopPct": 51.6,
+    "margin": -9.44
+  },
+  {
+    "district": "MI-04",
+    "state": "MI",
+    "demVotes": 113817,
+    "gopVotes": 195302,
+    "totalVotes": 328240,
+    "demPct": 34.67,
+    "gopPct": 59.5,
+    "margin": -24.83
+  },
+  {
+    "district": "MI-05",
+    "state": "MI",
+    "demVotes": 162962,
+    "gopVotes": 148972,
+    "totalVotes": 327573,
+    "demPct": 49.75,
+    "gopPct": 45.48,
+    "margin": 4.27
+  },
+  {
+    "district": "MI-06",
+    "state": "MI",
+    "demVotes": 142305,
+    "gopVotes": 170314,
+    "totalVotes": 331986,
+    "demPct": 42.86,
+    "gopPct": 51.3,
+    "margin": -8.44
+  },
+  {
+    "district": "MI-07",
+    "state": "MI",
+    "demVotes": 131566,
+    "gopVotes": 189655,
+    "totalVotes": 340358,
+    "demPct": 38.66,
+    "gopPct": 55.72,
+    "margin": -17.06
+  },
+  {
+    "district": "MI-08",
+    "state": "MI",
+    "demVotes": 164436,
+    "gopVotes": 189891,
+    "totalVotes": 374968,
+    "demPct": 43.85,
+    "gopPct": 50.64,
+    "margin": -6.79
+  },
+  {
+    "district": "MI-09",
+    "state": "MI",
+    "demVotes": 183085,
+    "gopVotes": 155597,
+    "totalVotes": 355751,
+    "demPct": 51.46,
+    "gopPct": 43.74,
+    "margin": 7.72
+  },
+  {
+    "district": "MI-10",
+    "state": "MI",
+    "demVotes": 113065,
+    "gopVotes": 228171,
+    "totalVotes": 357785,
+    "demPct": 31.6,
+    "gopPct": 63.77,
+    "margin": -32.17
+  },
+  {
+    "district": "MI-11",
+    "state": "MI",
+    "demVotes": 177143,
+    "gopVotes": 194245,
+    "totalVotes": 390926,
+    "demPct": 45.31,
+    "gopPct": 49.69,
+    "margin": -4.38
+  },
+  {
+    "district": "MI-12",
+    "state": "MI",
+    "demVotes": 205939,
+    "gopVotes": 116741,
+    "totalVotes": 338523,
+    "demPct": 60.83,
+    "gopPct": 34.49,
+    "margin": 26.34
+  },
+  {
+    "district": "MI-13",
+    "state": "MI",
+    "demVotes": 209105,
+    "gopVotes": 48111,
+    "totalVotes": 265343,
+    "demPct": 78.81,
+    "gopPct": 18.13,
+    "margin": 60.68
+  },
+  {
+    "district": "MI-14",
+    "state": "MI",
+    "demVotes": 252387,
+    "gopVotes": 58179,
+    "totalVotes": 318751,
+    "demPct": 79.18,
+    "gopPct": 18.25,
+    "margin": 60.93
+  },
+  {
+    "district": "MN-01",
+    "state": "MN",
+    "demVotes": 130831,
+    "gopVotes": 181647,
+    "totalVotes": 340831,
+    "demPct": 38.39,
+    "gopPct": 53.3,
+    "margin": -14.91
+  },
+  {
+    "district": "MN-02",
+    "state": "MN",
+    "demVotes": 171287,
+    "gopVotes": 175807,
+    "totalVotes": 377887,
+    "demPct": 45.33,
+    "gopPct": 46.52,
+    "margin": -1.19
+  },
+  {
+    "district": "MN-03",
+    "state": "MN",
+    "demVotes": 201833,
+    "gopVotes": 164259,
+    "totalVotes": 397008,
+    "demPct": 50.84,
+    "gopPct": 41.37,
+    "margin": 9.47
+  },
+  {
+    "district": "MN-04",
+    "state": "MN",
+    "demVotes": 223803,
+    "gopVotes": 111163,
+    "totalVotes": 363650,
+    "demPct": 61.54,
+    "gopPct": 30.57,
+    "margin": 30.97
+  },
+  {
+    "district": "MN-05",
+    "state": "MN",
+    "demVotes": 273402,
+    "gopVotes": 68535,
+    "totalVotes": 370869,
+    "demPct": 73.72,
+    "gopPct": 18.48,
+    "margin": 55.24
+  },
+  {
+    "district": "MN-06",
+    "state": "MN",
+    "demVotes": 123329,
+    "gopVotes": 218546,
+    "totalVotes": 370947,
+    "demPct": 33.25,
+    "gopPct": 58.92,
+    "margin": -25.67
+  },
+  {
+    "district": "MN-07",
+    "state": "MN",
+    "demVotes": 104566,
+    "gopVotes": 208215,
+    "totalVotes": 337005,
+    "demPct": 31.03,
+    "gopPct": 61.78,
+    "margin": -30.75
+  },
+  {
+    "district": "MN-08",
+    "state": "MN",
+    "demVotes": 138665,
+    "gopVotes": 194779,
+    "totalVotes": 359353,
+    "demPct": 38.59,
+    "gopPct": 54.2,
+    "margin": -15.61
+  },
+  {
+    "district": "MO-01",
+    "state": "MO",
+    "demVotes": 246107,
+    "gopVotes": 60136,
+    "totalVotes": 319606,
+    "demPct": 77,
+    "gopPct": 18.82,
+    "margin": 58.18
+  },
+  {
+    "district": "MO-02",
+    "state": "MO",
+    "demVotes": 177647,
+    "gopVotes": 220842,
+    "totalVotes": 420072,
+    "demPct": 42.29,
+    "gopPct": 52.57,
+    "margin": -10.28
+  },
+  {
+    "district": "MO-03",
+    "state": "MO",
+    "demVotes": 106365,
+    "gopVotes": 254183,
+    "totalVotes": 378846,
+    "demPct": 28.08,
+    "gopPct": 67.09,
+    "margin": -39.01
+  },
+  {
+    "district": "MO-04",
+    "state": "MO",
+    "demVotes": 99844,
+    "gopVotes": 222162,
+    "totalVotes": 340290,
+    "demPct": 29.34,
+    "gopPct": 65.29,
+    "margin": -35.95
+  },
+  {
+    "district": "MO-05",
+    "state": "MO",
+    "demVotes": 177772,
+    "gopVotes": 133458,
+    "totalVotes": 328803,
+    "demPct": 54.07,
+    "gopPct": 40.59,
+    "margin": 13.48
+  },
+  {
+    "district": "MO-06",
+    "state": "MO",
+    "demVotes": 112056,
+    "gopVotes": 223375,
+    "totalVotes": 354014,
+    "demPct": 31.65,
+    "gopPct": 63.1,
+    "margin": -31.45
+  },
+  {
+    "district": "MO-07",
+    "state": "MO",
+    "demVotes": 84419,
+    "gopVotes": 240690,
+    "totalVotes": 342069,
+    "demPct": 24.68,
+    "gopPct": 70.36,
+    "margin": -45.68
+  },
+  {
+    "district": "MO-08",
+    "state": "MO",
+    "demVotes": 66858,
+    "gopVotes": 239666,
+    "totalVotes": 317749,
+    "demPct": 21.04,
+    "gopPct": 75.43,
+    "margin": -54.39
+  },
+  {
+    "district": "MS-01",
+    "state": "MS",
+    "demVotes": 100770,
+    "gopVotes": 203144,
+    "totalVotes": 310622,
+    "demPct": 32.44,
+    "gopPct": 65.4,
+    "margin": -32.96
+  },
+  {
+    "district": "MS-02",
+    "state": "MS",
+    "demVotes": 185208,
+    "gopVotes": 102392,
+    "totalVotes": 291427,
+    "demPct": 63.55,
+    "gopPct": 35.13,
+    "margin": 28.42
+  },
+  {
+    "district": "MS-03",
+    "state": "MS",
+    "demVotes": 119108,
+    "gopVotes": 198527,
+    "totalVotes": 323853,
+    "demPct": 36.78,
+    "gopPct": 61.3,
+    "margin": -24.52
+  },
+  {
+    "district": "MS-04",
+    "state": "MS",
+    "demVotes": 80045,
+    "gopVotes": 196652,
+    "totalVotes": 283455,
+    "demPct": 28.24,
+    "gopPct": 69.38,
+    "margin": -41.14
+  },
+  {
+    "district": "MT-AL",
+    "state": "MT",
+    "demVotes": 177709,
+    "gopVotes": 279240,
+    "totalVotes": 494526,
+    "demPct": 35.94,
+    "gopPct": 56.47,
+    "margin": -20.53
+  },
+  {
+    "district": "NC-01",
+    "state": "NC",
+    "demVotes": 239585,
+    "gopVotes": 108100,
+    "totalVotes": 354704,
+    "demPct": 67.55,
+    "gopPct": 30.48,
+    "margin": 37.07
+  },
+  {
+    "district": "NC-02",
+    "state": "NC",
+    "demVotes": 173131,
+    "gopVotes": 211450,
+    "totalVotes": 397167,
+    "demPct": 43.59,
+    "gopPct": 53.24,
+    "margin": -9.65
+  },
+  {
+    "district": "NC-03",
+    "state": "NC",
+    "demVotes": 121094,
+    "gopVotes": 198864,
+    "totalVotes": 328451,
+    "demPct": 36.87,
+    "gopPct": 60.55,
+    "margin": -23.68
+  },
+  {
+    "district": "NC-04",
+    "state": "NC",
+    "demVotes": 281517,
+    "gopVotes": 116383,
+    "totalVotes": 412533,
+    "demPct": 68.24,
+    "gopPct": 28.21,
+    "margin": 40.03
+  },
+  {
+    "district": "NC-05",
+    "state": "NC",
+    "demVotes": 142367,
+    "gopVotes": 205348,
+    "totalVotes": 358023,
+    "demPct": 39.76,
+    "gopPct": 57.36,
+    "margin": -17.6
+  },
+  {
+    "district": "NC-06",
+    "state": "NC",
+    "demVotes": 148725,
+    "gopVotes": 201387,
+    "totalVotes": 358853,
+    "demPct": 41.44,
+    "gopPct": 56.12,
+    "margin": -14.68
+  },
+  {
+    "district": "NC-07",
+    "state": "NC",
+    "demVotes": 142809,
+    "gopVotes": 206150,
+    "totalVotes": 357908,
+    "demPct": 39.9,
+    "gopPct": 57.6,
+    "margin": -17.7
+  },
+  {
+    "district": "NC-08",
+    "state": "NC",
+    "demVotes": 136233,
+    "gopVotes": 185873,
+    "totalVotes": 331234,
+    "demPct": 41.13,
+    "gopPct": 56.12,
+    "margin": -14.99
+  },
+  {
+    "district": "NC-09",
+    "state": "NC",
+    "demVotes": 147072,
+    "gopVotes": 186974,
+    "totalVotes": 343888,
+    "demPct": 42.77,
+    "gopPct": 54.37,
+    "margin": -11.6
+  },
+  {
+    "district": "NC-10",
+    "state": "NC",
+    "demVotes": 129233,
+    "gopVotes": 216790,
+    "totalVotes": 355111,
+    "demPct": 36.39,
+    "gopPct": 61.05,
+    "margin": -24.66
+  },
+  {
+    "district": "NC-11",
+    "state": "NC",
+    "demVotes": 123806,
+    "gopVotes": 230001,
+    "totalVotes": 364055,
+    "demPct": 34.01,
+    "gopPct": 63.18,
+    "margin": -29.17
+  },
+  {
+    "district": "NC-12",
+    "state": "NC",
+    "demVotes": 243736,
+    "gopVotes": 101161,
+    "totalVotes": 356321,
+    "demPct": 68.4,
+    "gopPct": 28.39,
+    "margin": 40.01
+  },
+  {
+    "district": "NC-13",
+    "state": "NC",
+    "demVotes": 160004,
+    "gopVotes": 194170,
+    "totalVotes": 363851,
+    "demPct": 43.98,
+    "gopPct": 53.37,
+    "margin": -9.39
+  },
+  {
+    "district": "ND-AL",
+    "state": "ND",
+    "demVotes": 93758,
+    "gopVotes": 216794,
+    "totalVotes": 337963,
+    "demPct": 27.74,
+    "gopPct": 64.15,
+    "margin": -36.41
+  },
+  {
+    "district": "NE-01",
+    "state": "NE",
+    "demVotes": 100030,
+    "gopVotes": 158629,
+    "totalVotes": 276046,
+    "demPct": 36.24,
+    "gopPct": 57.46,
+    "margin": -21.22
+  },
+  {
+    "district": "NE-02",
+    "state": "NE",
+    "demVotes": 131102,
+    "gopVotes": 137506,
+    "totalVotes": 285211,
+    "demPct": 45.97,
+    "gopPct": 48.21,
+    "margin": -2.24
+  },
+  {
+    "district": "NE-03",
+    "state": "NE",
+    "demVotes": 53362,
+    "gopVotes": 199826,
+    "totalVotes": 266918,
+    "demPct": 19.99,
+    "gopPct": 74.86,
+    "margin": -54.87
+  },
+  {
+    "district": "NH-01",
+    "state": "NH",
+    "demVotes": 173344,
+    "gopVotes": 179259,
+    "totalVotes": 371973,
+    "demPct": 46.6,
+    "gopPct": 48.19,
+    "margin": -1.59
+  },
+  {
+    "district": "NH-02",
+    "state": "NH",
+    "demVotes": 175182,
+    "gopVotes": 166531,
+    "totalVotes": 360294,
+    "demPct": 48.62,
+    "gopPct": 46.22,
+    "margin": 2.4
+  },
+  {
+    "district": "NJ-01",
+    "state": "NJ",
+    "demVotes": 199386,
+    "gopVotes": 118880,
+    "totalVotes": 329188,
+    "demPct": 60.57,
+    "gopPct": 36.11,
+    "margin": 24.46
+  },
+  {
+    "district": "NJ-02",
+    "state": "NJ",
+    "demVotes": 147656,
+    "gopVotes": 162486,
+    "totalVotes": 321004,
+    "demPct": 46,
+    "gopPct": 50.62,
+    "margin": -4.62
+  },
+  {
+    "district": "NJ-03",
+    "state": "NJ",
+    "demVotes": 165090,
+    "gopVotes": 187703,
+    "totalVotes": 365240,
+    "demPct": 45.2,
+    "gopPct": 51.39,
+    "margin": -6.19
+  },
+  {
+    "district": "NJ-04",
+    "state": "NJ",
+    "demVotes": 146191,
+    "gopVotes": 198859,
+    "totalVotes": 356583,
+    "demPct": 41,
+    "gopPct": 55.77,
+    "margin": -14.77
+  },
+  {
+    "district": "NJ-05",
+    "state": "NJ",
+    "demVotes": 173963,
+    "gopVotes": 178058,
+    "totalVotes": 364545,
+    "demPct": 47.72,
+    "gopPct": 48.84,
+    "margin": -1.12
+  },
+  {
+    "district": "NJ-06",
+    "state": "NJ",
+    "demVotes": 162857,
+    "gopVotes": 117679,
+    "totalVotes": 289648,
+    "demPct": 56.23,
+    "gopPct": 40.63,
+    "margin": 15.6
+  },
+  {
+    "district": "NJ-07",
+    "state": "NJ",
+    "demVotes": 180530,
+    "gopVotes": 176386,
+    "totalVotes": 371592,
+    "demPct": 48.58,
+    "gopPct": 47.47,
+    "margin": 1.11
+  },
+  {
+    "district": "NJ-08",
+    "state": "NJ",
+    "demVotes": 173834,
+    "gopVotes": 49336,
+    "totalVotes": 229736,
+    "demPct": 75.67,
+    "gopPct": 21.48,
+    "margin": 54.19
+  },
+  {
+    "district": "NJ-09",
+    "state": "NJ",
+    "demVotes": 177954,
+    "gopVotes": 91696,
+    "totalVotes": 276738,
+    "demPct": 64.3,
+    "gopPct": 33.13,
+    "margin": 31.17
+  },
+  {
+    "district": "NJ-10",
+    "state": "NJ",
+    "demVotes": 233822,
+    "gopVotes": 35111,
+    "totalVotes": 274410,
+    "demPct": 85.21,
+    "gopPct": 12.8,
+    "margin": 72.41
+  },
+  {
+    "district": "NJ-11",
+    "state": "NJ",
+    "demVotes": 182334,
+    "gopVotes": 185696,
+    "totalVotes": 380595,
+    "demPct": 47.91,
+    "gopPct": 48.79,
+    "margin": -0.88
+  },
+  {
+    "district": "NJ-12",
+    "state": "NJ",
+    "demVotes": 204661,
+    "gopVotes": 100043,
+    "totalVotes": 314766,
+    "demPct": 65.02,
+    "gopPct": 31.78,
+    "margin": 33.24
+  },
+  {
+    "district": "NM-01",
+    "state": "NM",
+    "demVotes": 147250,
+    "gopVotes": 100132,
+    "totalVotes": 285170,
+    "demPct": 51.64,
+    "gopPct": 35.11,
+    "margin": 16.53
+  },
+  {
+    "district": "NM-02",
+    "state": "NM",
+    "demVotes": 93363,
+    "gopVotes": 117212,
+    "totalVotes": 234096,
+    "demPct": 39.88,
+    "gopPct": 50.07,
+    "margin": -10.19
+  },
+  {
+    "district": "NM-03",
+    "state": "NM",
+    "demVotes": 144621,
+    "gopVotes": 102323,
+    "totalVotes": 279053,
+    "demPct": 51.83,
+    "gopPct": 36.67,
+    "margin": 15.16
+  },
+  {
+    "district": "NV-01",
+    "state": "NV",
+    "demVotes": 121321,
+    "gopVotes": 64233,
+    "totalVotes": 196840,
+    "demPct": 61.63,
+    "gopPct": 32.63,
+    "margin": 29
+  },
+  {
+    "district": "NV-02",
+    "state": "NV",
+    "demVotes": 129318,
+    "gopVotes": 169631,
+    "totalVotes": 326011,
+    "demPct": 39.67,
+    "gopPct": 52.03,
+    "margin": -12.36
+  },
+  {
+    "district": "NV-03",
+    "state": "NV",
+    "demVotes": 151552,
+    "gopVotes": 154815,
+    "totalVotes": 325602,
+    "demPct": 46.55,
+    "gopPct": 47.55,
+    "margin": -1
+  },
+  {
+    "district": "NV-04",
+    "state": "NV",
+    "demVotes": 137070,
+    "gopVotes": 123380,
+    "totalVotes": 276932,
+    "demPct": 49.5,
+    "gopPct": 44.55,
+    "margin": 4.95
+  },
+  {
+    "district": "NY-01",
+    "state": "NY",
+    "demVotes": 141900,
+    "gopVotes": 183233,
+    "totalVotes": 336437,
+    "demPct": 42.18,
+    "gopPct": 54.46,
+    "margin": -12.28
+  },
+  {
+    "district": "NY-02",
+    "state": "NY",
+    "demVotes": 137680,
+    "gopVotes": 165908,
+    "totalVotes": 313286,
+    "demPct": 43.95,
+    "gopPct": 52.96,
+    "margin": -9.01
+  },
+  {
+    "district": "NY-03",
+    "state": "NY",
+    "demVotes": 178288,
+    "gopVotes": 156942,
+    "totalVotes": 345275,
+    "demPct": 51.64,
+    "gopPct": 45.45,
+    "margin": 6.19
+  },
+  {
+    "district": "NY-04",
+    "state": "NY",
+    "demVotes": 179845,
+    "gopVotes": 147469,
+    "totalVotes": 336811,
+    "demPct": 53.4,
+    "gopPct": 43.78,
+    "margin": 9.62
+  },
+  {
+    "district": "NY-05",
+    "state": "NY",
+    "demVotes": 211667,
+    "gopVotes": 31322,
+    "totalVotes": 246961,
+    "demPct": 85.71,
+    "gopPct": 12.68,
+    "margin": 73.03
+  },
+  {
+    "district": "NY-06",
+    "state": "NY",
+    "demVotes": 134970,
+    "gopVotes": 66487,
+    "totalVotes": 207285,
+    "demPct": 65.11,
+    "gopPct": 32.08,
+    "margin": 33.03
+  },
+  {
+    "district": "NY-07",
+    "state": "NY",
+    "demVotes": 177664,
+    "gopVotes": 21198,
+    "totalVotes": 204473,
+    "demPct": 86.89,
+    "gopPct": 10.37,
+    "margin": 76.52
+  },
+  {
+    "district": "NY-08",
+    "state": "NY",
+    "demVotes": 215689,
+    "gopVotes": 34356,
+    "totalVotes": 254930,
+    "demPct": 84.61,
+    "gopPct": 13.48,
+    "margin": 71.13
+  },
+  {
+    "district": "NY-09",
+    "state": "NY",
+    "demVotes": 211812,
+    "gopVotes": 36600,
+    "totalVotes": 253789,
+    "demPct": 83.46,
+    "gopPct": 14.42,
+    "margin": 69.04
+  },
+  {
+    "district": "NY-10",
+    "state": "NY",
+    "demVotes": 205114,
+    "gopVotes": 49179,
+    "totalVotes": 261945,
+    "demPct": 78.3,
+    "gopPct": 18.77,
+    "margin": 59.53
+  },
+  {
+    "district": "NY-11",
+    "state": "NY",
+    "demVotes": 108807,
+    "gopVotes": 133232,
+    "totalVotes": 248457,
+    "demPct": 43.79,
+    "gopPct": 53.62,
+    "margin": -9.83
+  },
+  {
+    "district": "NY-12",
+    "state": "NY",
+    "demVotes": 255601,
+    "gopVotes": 41384,
+    "totalVotes": 306910,
+    "demPct": 83.28,
+    "gopPct": 13.48,
+    "margin": 69.8
+  },
+  {
+    "district": "NY-13",
+    "state": "NY",
+    "demVotes": 232925,
+    "gopVotes": 13727,
+    "totalVotes": 252393,
+    "demPct": 92.29,
+    "gopPct": 5.44,
+    "margin": 86.85
+  },
+  {
+    "district": "NY-14",
+    "state": "NY",
+    "demVotes": 151407,
+    "gopVotes": 38560,
+    "totalVotes": 194923,
+    "demPct": 77.68,
+    "gopPct": 19.78,
+    "margin": 57.9
+  },
+  {
+    "district": "NY-15",
+    "state": "NY",
+    "demVotes": 179454,
+    "gopVotes": 9371,
+    "totalVotes": 191383,
+    "demPct": 93.77,
+    "gopPct": 4.9,
+    "margin": 88.87
+  },
+  {
+    "district": "NY-16",
+    "state": "NY",
+    "demVotes": 212644,
+    "gopVotes": 63590,
+    "totalVotes": 283114,
+    "demPct": 75.11,
+    "gopPct": 22.46,
+    "margin": 52.65
+  },
+  {
+    "district": "NY-17",
+    "state": "NY",
+    "demVotes": 186437,
+    "gopVotes": 122339,
+    "totalVotes": 318220,
+    "demPct": 58.59,
+    "gopPct": 38.44,
+    "margin": 20.15
+  },
+  {
+    "district": "NY-18",
+    "state": "NY",
+    "demVotes": 146187,
+    "gopVotes": 152143,
+    "totalVotes": 310474,
+    "demPct": 47.09,
+    "gopPct": 49,
+    "margin": -1.91
+  },
+  {
+    "district": "NY-19",
+    "state": "NY",
+    "demVotes": 140518,
+    "gopVotes": 162265,
+    "totalVotes": 319452,
+    "demPct": 43.99,
+    "gopPct": 50.79,
+    "margin": -6.8
+  },
+  {
+    "district": "NY-20",
+    "state": "NY",
+    "demVotes": 175384,
+    "gopVotes": 131557,
+    "totalVotes": 325081,
+    "demPct": 53.95,
+    "gopPct": 40.47,
+    "margin": 13.48
+  },
+  {
+    "district": "NY-21",
+    "state": "NY",
+    "demVotes": 111760,
+    "gopVotes": 150481,
+    "totalVotes": 279438,
+    "demPct": 39.99,
+    "gopPct": 53.85,
+    "margin": -13.86
+  },
+  {
+    "district": "NY-22",
+    "state": "NY",
+    "demVotes": 114016,
+    "gopVotes": 158913,
+    "totalVotes": 289954,
+    "demPct": 39.32,
+    "gopPct": 54.81,
+    "margin": -15.49
+  },
+  {
+    "district": "NY-23",
+    "state": "NY",
+    "demVotes": 115013,
+    "gopVotes": 158156,
+    "totalVotes": 290017,
+    "demPct": 39.66,
+    "gopPct": 54.53,
+    "margin": -14.87
+  },
+  {
+    "district": "NY-24",
+    "state": "NY",
+    "demVotes": 151021,
+    "gopVotes": 139763,
+    "totalVotes": 308574,
+    "demPct": 48.94,
+    "gopPct": 45.29,
+    "margin": 3.65
+  },
+  {
+    "district": "NY-25",
+    "state": "NY",
+    "demVotes": 182896,
+    "gopVotes": 128955,
+    "totalVotes": 329443,
+    "demPct": 55.52,
+    "gopPct": 39.14,
+    "margin": 16.38
+  },
+  {
+    "district": "NY-26",
+    "state": "NY",
+    "demVotes": 175336,
+    "gopVotes": 115558,
+    "totalVotes": 304440,
+    "demPct": 57.59,
+    "gopPct": 37.96,
+    "margin": 19.63
+  },
+  {
+    "district": "NY-27",
+    "state": "NY",
+    "demVotes": 122107,
+    "gopVotes": 206869,
+    "totalVotes": 346771,
+    "demPct": 35.21,
+    "gopPct": 59.66,
+    "margin": -24.45
+  },
+  {
+    "district": "OH-01",
+    "state": "OH",
+    "demVotes": 160988,
+    "gopVotes": 185025,
+    "totalVotes": 361297,
+    "demPct": 44.56,
+    "gopPct": 51.21,
+    "margin": -6.65
+  },
+  {
+    "district": "OH-02",
+    "state": "OH",
+    "demVotes": 140773,
+    "gopVotes": 197877,
+    "totalVotes": 354868,
+    "demPct": 39.67,
+    "gopPct": 55.76,
+    "margin": -16.09
+  },
+  {
+    "district": "OH-03",
+    "state": "OH",
+    "demVotes": 210445,
+    "gopVotes": 89824,
+    "totalVotes": 314155,
+    "demPct": 66.99,
+    "gopPct": 28.59,
+    "margin": 38.4
+  },
+  {
+    "district": "OH-04",
+    "state": "OH",
+    "demVotes": 99641,
+    "gopVotes": 208715,
+    "totalVotes": 324648,
+    "demPct": 30.69,
+    "gopPct": 64.29,
+    "margin": -33.6
+  },
+  {
+    "district": "OH-05",
+    "state": "OH",
+    "demVotes": 124410,
+    "gopVotes": 214653,
+    "totalVotes": 359624,
+    "demPct": 34.59,
+    "gopPct": 59.69,
+    "margin": -25.1
+  },
+  {
+    "district": "OH-06",
+    "state": "OH",
+    "demVotes": 85512,
+    "gopVotes": 221852,
+    "totalVotes": 320064,
+    "demPct": 26.72,
+    "gopPct": 69.31,
+    "margin": -42.59
+  },
+  {
+    "district": "OH-07",
+    "state": "OH",
+    "demVotes": 108004,
+    "gopVotes": 205565,
+    "totalVotes": 328938,
+    "demPct": 32.83,
+    "gopPct": 62.49,
+    "margin": -29.66
+  },
+  {
+    "district": "OH-08",
+    "state": "OH",
+    "demVotes": 104927,
+    "gopVotes": 223221,
+    "totalVotes": 342785,
+    "demPct": 30.61,
+    "gopPct": 65.12,
+    "margin": -34.51
+  },
+  {
+    "district": "OH-09",
+    "state": "OH",
+    "demVotes": 177118,
+    "gopVotes": 110204,
+    "totalVotes": 301655,
+    "demPct": 58.72,
+    "gopPct": 36.53,
+    "margin": 22.19
+  },
+  {
+    "district": "OH-10",
+    "state": "OH",
+    "demVotes": 153323,
+    "gopVotes": 178703,
+    "totalVotes": 348181,
+    "demPct": 44.04,
+    "gopPct": 51.32,
+    "margin": -7.28
+  },
+  {
+    "district": "OH-11",
+    "state": "OH",
+    "demVotes": 260298,
+    "gopVotes": 55018,
+    "totalVotes": 323301,
+    "demPct": 80.51,
+    "gopPct": 17.02,
+    "margin": 63.49
+  },
+  {
+    "district": "OH-12",
+    "state": "OH",
+    "demVotes": 162245,
+    "gopVotes": 205883,
+    "totalVotes": 387279,
+    "demPct": 41.89,
+    "gopPct": 53.16,
+    "margin": -11.27
+  },
+  {
+    "district": "OH-13",
+    "state": "OH",
+    "demVotes": 163553,
+    "gopVotes": 142800,
+    "totalVotes": 319877,
+    "demPct": 51.13,
+    "gopPct": 44.64,
+    "margin": 6.49
+  },
+  {
+    "district": "OH-14",
+    "state": "OH",
+    "demVotes": 155602,
+    "gopVotes": 197884,
+    "totalVotes": 369274,
+    "demPct": 42.14,
+    "gopPct": 53.59,
+    "margin": -11.45
+  },
+  {
+    "district": "OH-15",
+    "state": "OH",
+    "demVotes": 141654,
+    "gopVotes": 196679,
+    "totalVotes": 355390,
+    "demPct": 39.86,
+    "gopPct": 55.34,
+    "margin": -15.48
+  },
+  {
+    "district": "OH-16",
+    "state": "OH",
+    "demVotes": 145672,
+    "gopVotes": 207101,
+    "totalVotes": 368837,
+    "demPct": 39.49,
+    "gopPct": 56.15,
+    "margin": -16.66
+  },
+  {
+    "district": "OK-01",
+    "state": "OK",
+    "demVotes": 101757,
+    "gopVotes": 191343,
+    "totalVotes": 311506,
+    "demPct": 32.67,
+    "gopPct": 61.43,
+    "margin": -28.76
+  },
+  {
+    "district": "OK-02",
+    "state": "OK",
+    "demVotes": 62022,
+    "gopVotes": 198155,
+    "totalVotes": 271844,
+    "demPct": 22.82,
+    "gopPct": 72.89,
+    "margin": -50.07
+  },
+  {
+    "district": "OK-03",
+    "state": "OK",
+    "demVotes": 61179,
+    "gopVotes": 216078,
+    "totalVotes": 293417,
+    "demPct": 20.85,
+    "gopPct": 73.64,
+    "margin": -52.79
+  },
+  {
+    "district": "OK-04",
+    "state": "OK",
+    "demVotes": 83648,
+    "gopVotes": 194160,
+    "totalVotes": 295464,
+    "demPct": 28.31,
+    "gopPct": 65.71,
+    "margin": -37.4
+  },
+  {
+    "district": "OK-05",
+    "state": "OK",
+    "demVotes": 111769,
+    "gopVotes": 149400,
+    "totalVotes": 280761,
+    "demPct": 39.81,
+    "gopPct": 53.21,
+    "margin": -13.4
+  },
+  {
+    "district": "OR-01",
+    "state": "OR",
+    "demVotes": 219412,
+    "gopVotes": 132160,
+    "totalVotes": 382673,
+    "demPct": 57.34,
+    "gopPct": 34.54,
+    "margin": 22.8
+  },
+  {
+    "district": "OR-02",
+    "state": "OR",
+    "demVotes": 139059,
+    "gopVotes": 215711,
+    "totalVotes": 381561,
+    "demPct": 36.44,
+    "gopPct": 56.53,
+    "margin": -20.09
+  },
+  {
+    "district": "OR-03",
+    "state": "OR",
+    "demVotes": 282346,
+    "gopVotes": 89678,
+    "totalVotes": 399204,
+    "demPct": 70.73,
+    "gopPct": 22.46,
+    "margin": 48.27
+  },
+  {
+    "district": "OR-04",
+    "state": "OR",
+    "demVotes": 180872,
+    "gopVotes": 180318,
+    "totalVotes": 392006,
+    "demPct": 46.14,
+    "gopPct": 46,
+    "margin": 0.14
+  },
+  {
+    "district": "OR-05",
+    "state": "OR",
+    "demVotes": 180417,
+    "gopVotes": 164536,
+    "totalVotes": 373298,
+    "demPct": 48.33,
+    "gopPct": 44.08,
+    "margin": 4.25
+  },
+  {
+    "district": "PA-01",
+    "state": "PA",
+    "demVotes": 250924,
+    "gopVotes": 57521,
+    "totalVotes": 315605,
+    "demPct": 79.51,
+    "gopPct": 18.23,
+    "margin": 61.28
+  },
+  {
+    "district": "PA-02",
+    "state": "PA",
+    "demVotes": 334322,
+    "gopVotes": 28067,
+    "totalVotes": 369756,
+    "demPct": 90.42,
+    "gopPct": 7.59,
+    "margin": 82.83
+  },
+  {
+    "district": "PA-03",
+    "state": "PA",
+    "demVotes": 113563,
+    "gopVotes": 197960,
+    "totalVotes": 324203,
+    "demPct": 35.03,
+    "gopPct": 61.06,
+    "margin": -26.03
+  },
+  {
+    "district": "PA-04",
+    "state": "PA",
+    "demVotes": 125762,
+    "gopVotes": 198571,
+    "totalVotes": 338687,
+    "demPct": 37.13,
+    "gopPct": 58.63,
+    "margin": -21.5
+  },
+  {
+    "district": "PA-05",
+    "state": "PA",
+    "demVotes": 105138,
+    "gopVotes": 195736,
+    "totalVotes": 314143,
+    "demPct": 33.47,
+    "gopPct": 62.31,
+    "margin": -28.84
+  },
+  {
+    "district": "PA-06",
+    "state": "PA",
+    "demVotes": 177639,
+    "gopVotes": 175340,
+    "totalVotes": 368554,
+    "demPct": 48.2,
+    "gopPct": 47.58,
+    "margin": 0.62
+  },
+  {
+    "district": "PA-07",
+    "state": "PA",
+    "demVotes": 190599,
+    "gopVotes": 181455,
+    "totalVotes": 386339,
+    "demPct": 49.33,
+    "gopPct": 46.97,
+    "margin": 2.36
+  },
+  {
+    "district": "PA-08",
+    "state": "PA",
+    "demVotes": 185685,
+    "gopVotes": 186607,
+    "totalVotes": 387025,
+    "demPct": 47.98,
+    "gopPct": 48.22,
+    "margin": -0.24
+  },
+  {
+    "district": "PA-09",
+    "state": "PA",
+    "demVotes": 83263,
+    "gopVotes": 213381,
+    "totalVotes": 305937,
+    "demPct": 27.22,
+    "gopPct": 69.75,
+    "margin": -42.53
+  },
+  {
+    "district": "PA-10",
+    "state": "PA",
+    "demVotes": 93240,
+    "gopVotes": 204114,
+    "totalVotes": 308952,
+    "demPct": 30.18,
+    "gopPct": 66.07,
+    "margin": -35.89
+  },
+  {
+    "district": "PA-11",
+    "state": "PA",
+    "demVotes": 115482,
+    "gopVotes": 191470,
+    "totalVotes": 319032,
+    "demPct": 36.2,
+    "gopPct": 60.02,
+    "margin": -23.82
+  },
+  {
+    "district": "PA-12",
+    "state": "PA",
+    "demVotes": 137482,
+    "gopVotes": 213005,
+    "totalVotes": 363139,
+    "demPct": 37.86,
+    "gopPct": 58.66,
+    "margin": -20.8
+  },
+  {
+    "district": "PA-13",
+    "state": "PA",
+    "demVotes": 217268,
+    "gopVotes": 105558,
+    "totalVotes": 332645,
+    "demPct": 65.32,
+    "gopPct": 31.73,
+    "margin": 33.59
+  },
+  {
+    "district": "PA-14",
+    "state": "PA",
+    "demVotes": 231552,
+    "gopVotes": 107100,
+    "totalVotes": 350774,
+    "demPct": 66.01,
+    "gopPct": 30.53,
+    "margin": 35.48
+  },
+  {
+    "district": "PA-15",
+    "state": "PA",
+    "demVotes": 148080,
+    "gopVotes": 173597,
+    "totalVotes": 334869,
+    "demPct": 44.22,
+    "gopPct": 51.84,
+    "margin": -7.62
+  },
+  {
+    "district": "PA-16",
+    "state": "PA",
+    "demVotes": 140186,
+    "gopVotes": 161763,
+    "totalVotes": 317019,
+    "demPct": 44.22,
+    "gopPct": 51.03,
+    "margin": -6.81
+  },
+  {
+    "district": "PA-17",
+    "state": "PA",
+    "demVotes": 132700,
+    "gopVotes": 163734,
+    "totalVotes": 306644,
+    "demPct": 43.27,
+    "gopPct": 53.4,
+    "margin": -10.13
+  },
+  {
+    "district": "PA-18",
+    "state": "PA",
+    "demVotes": 142705,
+    "gopVotes": 215102,
+    "totalVotes": 370497,
+    "demPct": 38.52,
+    "gopPct": 58.06,
+    "margin": -19.54
+  },
+  {
+    "district": "RI-01",
+    "state": "RI",
+    "demVotes": 130682,
+    "gopVotes": 75510,
+    "totalVotes": 216116,
+    "demPct": 60.47,
+    "gopPct": 34.94,
+    "margin": 25.53
+  },
+  {
+    "district": "RI-02",
+    "state": "RI",
+    "demVotes": 121843,
+    "gopVotes": 105033,
+    "totalVotes": 238589,
+    "demPct": 51.07,
+    "gopPct": 44.02,
+    "margin": 7.05
+  },
+  {
+    "district": "SC-01",
+    "state": "SC",
+    "demVotes": 134685,
+    "gopVotes": 178052,
+    "totalVotes": 333021,
+    "demPct": 40.44,
+    "gopPct": 53.47,
+    "margin": -13.03
+  },
+  {
+    "district": "SC-02",
+    "state": "SC",
+    "demVotes": 120591,
+    "gopVotes": 175985,
+    "totalVotes": 312625,
+    "demPct": 38.57,
+    "gopPct": 56.29,
+    "margin": -17.72
+  },
+  {
+    "district": "SC-03",
+    "state": "SC",
+    "demVotes": 82527,
+    "gopVotes": 190540,
+    "totalVotes": 284348,
+    "demPct": 29.02,
+    "gopPct": 67.01,
+    "margin": -37.99
+  },
+  {
+    "district": "SC-04",
+    "state": "SC",
+    "demVotes": 103975,
+    "gopVotes": 181634,
+    "totalVotes": 301747,
+    "demPct": 34.46,
+    "gopPct": 60.19,
+    "margin": -25.73
+  },
+  {
+    "district": "SC-05",
+    "state": "SC",
+    "demVotes": 118791,
+    "gopVotes": 175391,
+    "totalVotes": 306200,
+    "demPct": 38.8,
+    "gopPct": 57.28,
+    "margin": -18.48
+  },
+  {
+    "district": "SC-06",
+    "state": "SC",
+    "demVotes": 178159,
+    "gopVotes": 80741,
+    "totalVotes": 266848,
+    "demPct": 66.76,
+    "gopPct": 30.26,
+    "margin": 36.5
+  },
+  {
+    "district": "SC-07",
+    "state": "SC",
+    "demVotes": 116645,
+    "gopVotes": 173046,
+    "totalVotes": 298237,
+    "demPct": 39.11,
+    "gopPct": 58.02,
+    "margin": -18.91
+  },
+  {
+    "district": "SD-AL",
+    "state": "SD",
+    "demVotes": 117466,
+    "gopVotes": 227731,
+    "totalVotes": 370111,
+    "demPct": 31.74,
+    "gopPct": 61.53,
+    "margin": -29.79
+  },
+  {
+    "district": "TN-01",
+    "state": "TN",
+    "demVotes": 52240,
+    "gopVotes": 203668,
+    "totalVotes": 265493,
+    "demPct": 19.68,
+    "gopPct": 76.71,
+    "margin": -57.03
+  },
+  {
+    "district": "TN-02",
+    "state": "TN",
+    "demVotes": 86214,
+    "gopVotes": 188956,
+    "totalVotes": 290193,
+    "demPct": 29.71,
+    "gopPct": 65.11,
+    "margin": -35.4
+  },
+  {
+    "district": "TN-03",
+    "state": "TN",
+    "demVotes": 83524,
+    "gopVotes": 180932,
+    "totalVotes": 276457,
+    "demPct": 30.21,
+    "gopPct": 65.45,
+    "margin": -35.24
+  },
+  {
+    "district": "TN-04",
+    "state": "TN",
+    "demVotes": 75831,
+    "gopVotes": 189613,
+    "totalVotes": 276582,
+    "demPct": 27.42,
+    "gopPct": 68.56,
+    "margin": -41.14
+  },
+  {
+    "district": "TN-05",
+    "state": "TN",
+    "demVotes": 156608,
+    "gopVotes": 105776,
+    "totalVotes": 276959,
+    "demPct": 56.55,
+    "gopPct": 38.19,
+    "margin": 18.36
+  },
+  {
+    "district": "TN-06",
+    "state": "TN",
+    "demVotes": 70549,
+    "gopVotes": 216461,
+    "totalVotes": 297967,
+    "demPct": 23.68,
+    "gopPct": 72.65,
+    "margin": -48.97
+  },
+  {
+    "district": "TN-07",
+    "state": "TN",
+    "demVotes": 82313,
+    "gopVotes": 196848,
+    "totalVotes": 291561,
+    "demPct": 28.23,
+    "gopPct": 67.52,
+    "margin": -39.29
+  },
+  {
+    "district": "TN-08",
+    "state": "TN",
+    "demVotes": 91025,
+    "gopVotes": 196702,
+    "totalVotes": 296672,
+    "demPct": 30.68,
+    "gopPct": 66.3,
+    "margin": -35.62
+  },
+  {
+    "district": "TN-09",
+    "state": "TN",
+    "demVotes": 172391,
+    "gopVotes": 43970,
+    "totalVotes": 222353,
+    "demPct": 77.53,
+    "gopPct": 19.77,
+    "margin": 57.76
+  },
+  {
+    "district": "TX-01",
+    "state": "TX",
+    "demVotes": 66389,
+    "gopVotes": 189604,
+    "totalVotes": 262492,
+    "demPct": 25.29,
+    "gopPct": 72.23,
+    "margin": -46.94
+  },
+  {
+    "district": "TX-02",
+    "state": "TX",
+    "demVotes": 119659,
+    "gopVotes": 145530,
+    "totalVotes": 277873,
+    "demPct": 43.06,
+    "gopPct": 52.37,
+    "margin": -9.31
+  },
+  {
+    "district": "TX-03",
+    "state": "TX",
+    "demVotes": 129384,
+    "gopVotes": 174561,
+    "totalVotes": 318536,
+    "demPct": 40.62,
+    "gopPct": 54.8,
+    "margin": -14.18
+  },
+  {
+    "district": "TX-04",
+    "state": "TX",
+    "demVotes": 60841,
+    "gopVotes": 210587,
+    "totalVotes": 279188,
+    "demPct": 21.79,
+    "gopPct": 75.43,
+    "margin": -53.64
+  },
+  {
+    "district": "TX-05",
+    "state": "TX",
+    "demVotes": 79759,
+    "gopVotes": 145841,
+    "totalVotes": 232735,
+    "demPct": 34.27,
+    "gopPct": 62.66,
+    "margin": -28.39
+  },
+  {
+    "district": "TX-06",
+    "state": "TX",
+    "demVotes": 115272,
+    "gopVotes": 148945,
+    "totalVotes": 274848,
+    "demPct": 41.94,
+    "gopPct": 54.19,
+    "margin": -12.25
+  },
+  {
+    "district": "TX-07",
+    "state": "TX",
+    "demVotes": 124722,
+    "gopVotes": 121204,
+    "totalVotes": 257308,
+    "demPct": 48.47,
+    "gopPct": 47.1,
+    "margin": 1.37
+  },
+  {
+    "district": "TX-08",
+    "state": "TX",
+    "demVotes": 70532,
+    "gopVotes": 214605,
+    "totalVotes": 295099,
+    "demPct": 23.9,
+    "gopPct": 72.72,
+    "margin": -48.82
+  },
+  {
+    "district": "TX-09",
+    "state": "TX",
+    "demVotes": 151559,
+    "gopVotes": 34447,
+    "totalVotes": 191042,
+    "demPct": 79.33,
+    "gopPct": 18.03,
+    "margin": 61.3
+  },
+  {
+    "district": "TX-10",
+    "state": "TX",
+    "demVotes": 135984,
+    "gopVotes": 164912,
+    "totalVotes": 315133,
+    "demPct": 43.15,
+    "gopPct": 52.33,
+    "margin": -9.18
+  },
+  {
+    "district": "TX-11",
+    "state": "TX",
+    "demVotes": 47468,
+    "gopVotes": 193620,
+    "totalVotes": 248860,
+    "demPct": 19.07,
+    "gopPct": 77.8,
+    "margin": -58.73
+  },
+  {
+    "district": "TX-12",
+    "state": "TX",
+    "demVotes": 92549,
+    "gopVotes": 177939,
+    "totalVotes": 282691,
+    "demPct": 32.74,
+    "gopPct": 62.94,
+    "margin": -30.2
+  },
+  {
+    "district": "TX-13",
+    "state": "TX",
+    "demVotes": 40253,
+    "gopVotes": 190838,
+    "totalVotes": 238846,
+    "demPct": 16.85,
+    "gopPct": 79.9,
+    "margin": -63.05
+  },
+  {
+    "district": "TX-14",
+    "state": "TX",
+    "demVotes": 101228,
+    "gopVotes": 153191,
+    "totalVotes": 263381,
+    "demPct": 38.43,
+    "gopPct": 58.16,
+    "margin": -19.73
+  },
+  {
+    "district": "TX-15",
+    "state": "TX",
+    "demVotes": 104454,
+    "gopVotes": 73689,
+    "totalVotes": 184358,
+    "demPct": 56.66,
+    "gopPct": 39.97,
+    "margin": 16.69
+  },
+  {
+    "district": "TX-16",
+    "state": "TX",
+    "demVotes": 130784,
+    "gopVotes": 52334,
+    "totalVotes": 192692,
+    "demPct": 67.87,
+    "gopPct": 27.16,
+    "margin": 40.71
+  },
+  {
+    "district": "TX-17",
+    "state": "TX",
+    "demVotes": 96156,
+    "gopVotes": 139415,
+    "totalVotes": 247625,
+    "demPct": 38.83,
+    "gopPct": 56.3,
+    "margin": -17.47
+  },
+  {
+    "district": "TX-18",
+    "state": "TX",
+    "demVotes": 157117,
+    "gopVotes": 41011,
+    "totalVotes": 205514,
+    "demPct": 76.45,
+    "gopPct": 19.96,
+    "margin": 56.49
+  },
+  {
+    "district": "TX-19",
+    "state": "TX",
+    "demVotes": 53519,
+    "gopVotes": 165384,
+    "totalVotes": 228008,
+    "demPct": 23.47,
+    "gopPct": 72.53,
+    "margin": -49.06
+  },
+  {
+    "district": "TX-20",
+    "state": "TX",
+    "demVotes": 132363,
+    "gopVotes": 74386,
+    "totalVotes": 216952,
+    "demPct": 61.01,
+    "gopPct": 34.29,
+    "margin": 26.72
+  },
+  {
+    "district": "TX-21",
+    "state": "TX",
+    "demVotes": 152528,
+    "gopVotes": 188335,
+    "totalVotes": 358985,
+    "demPct": 42.49,
+    "gopPct": 52.46,
+    "margin": -9.97
+  },
+  {
+    "district": "TX-22",
+    "state": "TX",
+    "demVotes": 135525,
+    "gopVotes": 159717,
+    "totalVotes": 306777,
+    "demPct": 44.18,
+    "gopPct": 52.06,
+    "margin": -7.88
+  },
+  {
+    "district": "TX-23",
+    "state": "TX",
+    "demVotes": 115154,
+    "gopVotes": 107276,
+    "totalVotes": 231365,
+    "demPct": 49.77,
+    "gopPct": 46.37,
+    "margin": 3.4
+  },
+  {
+    "district": "TX-24",
+    "state": "TX",
+    "demVotes": 122872,
+    "gopVotes": 140128,
+    "totalVotes": 276137,
+    "demPct": 44.5,
+    "gopPct": 50.75,
+    "margin": -6.25
+  },
+  {
+    "district": "TX-25",
+    "state": "TX",
+    "demVotes": 125949,
+    "gopVotes": 172476,
+    "totalVotes": 313111,
+    "demPct": 40.23,
+    "gopPct": 55.08,
+    "margin": -14.85
+  },
+  {
+    "district": "TX-26",
+    "state": "TX",
+    "demVotes": 109536,
+    "gopVotes": 194033,
+    "totalVotes": 318854,
+    "demPct": 34.35,
+    "gopPct": 60.85,
+    "margin": -26.5
+  },
+  {
+    "district": "TX-27",
+    "state": "TX",
+    "demVotes": 85589,
+    "gopVotes": 140787,
+    "totalVotes": 234367,
+    "demPct": 36.52,
+    "gopPct": 60.07,
+    "margin": -23.55
+  },
+  {
+    "district": "TX-28",
+    "state": "TX",
+    "demVotes": 110023,
+    "gopVotes": 72518,
+    "totalVotes": 188600,
+    "demPct": 58.34,
+    "gopPct": 38.45,
+    "margin": 19.89
+  },
+  {
+    "district": "TX-29",
+    "state": "TX",
+    "demVotes": 95027,
+    "gopVotes": 34011,
+    "totalVotes": 133642,
+    "demPct": 71.11,
+    "gopPct": 25.45,
+    "margin": 45.66
+  },
+  {
+    "district": "TX-30",
+    "state": "TX",
+    "demVotes": 174528,
+    "gopVotes": 40333,
+    "totalVotes": 220711,
+    "demPct": 79.08,
+    "gopPct": 18.27,
+    "margin": 60.81
+  },
+  {
+    "district": "TX-31",
+    "state": "TX",
+    "demVotes": 117181,
+    "gopVotes": 153823,
+    "totalVotes": 287510,
+    "demPct": 40.76,
+    "gopPct": 53.5,
+    "margin": -12.74
+  },
+  {
+    "district": "TX-32",
+    "state": "TX",
+    "demVotes": 134895,
+    "gopVotes": 129701,
+    "totalVotes": 278080,
+    "demPct": 48.51,
+    "gopPct": 46.64,
+    "margin": 1.87
+  },
+  {
+    "district": "TX-33",
+    "state": "TX",
+    "demVotes": 94513,
+    "gopVotes": 30787,
+    "totalVotes": 129653,
+    "demPct": 72.9,
+    "gopPct": 23.75,
+    "margin": 49.15
+  },
+  {
+    "district": "TX-34",
+    "state": "TX",
+    "demVotes": 101796,
+    "gopVotes": 64767,
+    "totalVotes": 171969,
+    "demPct": 59.19,
+    "gopPct": 37.66,
+    "margin": 21.53
+  },
+  {
+    "district": "TX-35",
+    "state": "TX",
+    "demVotes": 128535,
+    "gopVotes": 61136,
+    "totalVotes": 200576,
+    "demPct": 64.08,
+    "gopPct": 30.48,
+    "margin": 33.6
+  },
+  {
+    "district": "TX-36",
+    "state": "TX",
+    "demVotes": 64225,
+    "gopVotes": 183176,
+    "totalVotes": 254447,
+    "demPct": 25.24,
+    "gopPct": 71.99,
+    "margin": -46.75
+  },
+  {
+    "district": "UT-01",
+    "state": "UT",
+    "demVotes": 62733,
+    "gopVotes": 139503,
+    "totalVotes": 280442,
+    "demPct": 22.37,
+    "gopPct": 49.74,
+    "margin": -27.37
+  },
+  {
+    "district": "UT-02",
+    "state": "UT",
+    "demVotes": 90686,
+    "gopVotes": 130525,
+    "totalVotes": 283699,
+    "demPct": 31.97,
+    "gopPct": 46.01,
+    "margin": -14.04
+  },
+  {
+    "district": "UT-03",
+    "state": "UT",
+    "demVotes": 67461,
+    "gopVotes": 136782,
+    "totalVotes": 289923,
+    "demPct": 23.27,
+    "gopPct": 47.18,
+    "margin": -23.91
+  },
+  {
+    "district": "UT-04",
+    "state": "UT",
+    "demVotes": 89796,
+    "gopVotes": 108421,
+    "totalVotes": 277311,
+    "demPct": 32.38,
+    "gopPct": 39.1,
+    "margin": -6.72
+  },
+  {
+    "district": "VA-01",
+    "state": "VA",
+    "demVotes": 162931,
+    "gopVotes": 211991,
+    "totalVotes": 395289,
+    "demPct": 41.22,
+    "gopPct": 53.63,
+    "margin": -12.41
+  },
+  {
+    "district": "VA-02",
+    "state": "VA",
+    "demVotes": 145762,
+    "gopVotes": 156694,
+    "totalVotes": 321068,
+    "demPct": 45.4,
+    "gopPct": 48.8,
+    "margin": -3.4
+  },
+  {
+    "district": "VA-03",
+    "state": "VA",
+    "demVotes": 205746,
+    "gopVotes": 103064,
+    "totalVotes": 323422,
+    "demPct": 63.62,
+    "gopPct": 31.87,
+    "margin": 31.75
+  },
+  {
+    "district": "VA-04",
+    "state": "VA",
+    "demVotes": 212677,
+    "gopVotes": 134676,
+    "totalVotes": 362532,
+    "demPct": 58.66,
+    "gopPct": 37.15,
+    "margin": 21.51
+  },
+  {
+    "district": "VA-05",
+    "state": "VA",
+    "demVotes": 154665,
+    "gopVotes": 195190,
+    "totalVotes": 365403,
+    "demPct": 42.33,
+    "gopPct": 53.42,
+    "margin": -11.09
+  },
+  {
+    "district": "VA-06",
+    "state": "VA",
+    "demVotes": 120596,
+    "gopVotes": 206303,
+    "totalVotes": 345500,
+    "demPct": 34.9,
+    "gopPct": 59.71,
+    "margin": -24.81
+  },
+  {
+    "district": "VA-07",
+    "state": "VA",
+    "demVotes": 172544,
+    "gopVotes": 198032,
+    "totalVotes": 392168,
+    "demPct": 44,
+    "gopPct": 50.5,
+    "margin": -6.5
+  },
+  {
+    "district": "VA-08",
+    "state": "VA",
+    "demVotes": 270415,
+    "gopVotes": 76854,
+    "totalVotes": 367885,
+    "demPct": 73.51,
+    "gopPct": 20.89,
+    "margin": 52.62
+  },
+  {
+    "district": "VA-09",
+    "state": "VA",
+    "demVotes": 86463,
+    "gopVotes": 217837,
+    "totalVotes": 316740,
+    "demPct": 27.3,
+    "gopPct": 68.77,
+    "margin": -41.47
+  },
+  {
+    "district": "VA-10",
+    "state": "VA",
+    "demVotes": 210692,
+    "gopVotes": 170580,
+    "totalVotes": 403821,
+    "demPct": 52.17,
+    "gopPct": 42.24,
+    "margin": 9.93
+  },
+  {
+    "district": "VA-11",
+    "state": "VA",
+    "demVotes": 238982,
+    "gopVotes": 98222,
+    "totalVotes": 357054,
+    "demPct": 66.93,
+    "gopPct": 27.51,
+    "margin": 39.42
+  },
+  {
+    "district": "VT-AL",
+    "state": "VT",
+    "demVotes": 178573,
+    "gopVotes": 95362,
+    "totalVotes": 315067,
+    "demPct": 56.68,
+    "gopPct": 30.27,
+    "margin": 26.41
+  },
+  {
+    "district": "WA-01",
+    "state": "WA",
+    "demVotes": 188952,
+    "gopVotes": 132109,
+    "totalVotes": 349064,
+    "demPct": 54.13,
+    "gopPct": 37.85,
+    "margin": 16.28
+  },
+  {
+    "district": "WA-02",
+    "state": "WA",
+    "demVotes": 185821,
+    "gopVotes": 113670,
+    "totalVotes": 326462,
+    "demPct": 56.92,
+    "gopPct": 34.82,
+    "margin": 22.1
+  },
+  {
+    "district": "WA-03",
+    "state": "WA",
+    "demVotes": 134009,
+    "gopVotes": 157359,
+    "totalVotes": 315150,
+    "demPct": 42.52,
+    "gopPct": 49.93,
+    "margin": -7.41
+  },
+  {
+    "district": "WA-04",
+    "state": "WA",
+    "demVotes": 85083,
+    "gopVotes": 140560,
+    "totalVotes": 242668,
+    "demPct": 35.06,
+    "gopPct": 57.92,
+    "margin": -22.86
+  },
+  {
+    "district": "WA-05",
+    "state": "WA",
+    "demVotes": 125112,
+    "gopVotes": 166765,
+    "totalVotes": 319635,
+    "demPct": 39.14,
+    "gopPct": 52.17,
+    "margin": -13.03
+  },
+  {
+    "district": "WA-06",
+    "state": "WA",
+    "demVotes": 172596,
+    "gopVotes": 131449,
+    "totalVotes": 332992,
+    "demPct": 51.83,
+    "gopPct": 39.48,
+    "margin": 12.35
+  },
+  {
+    "district": "WA-07",
+    "state": "WA",
+    "demVotes": 341412,
+    "gopVotes": 50615,
+    "totalVotes": 415693,
+    "demPct": 82.13,
+    "gopPct": 12.18,
+    "margin": 69.95
+  },
+  {
+    "district": "WA-08",
+    "state": "WA",
+    "demVotes": 153167,
+    "gopVotes": 143403,
+    "totalVotes": 321002,
+    "demPct": 47.72,
+    "gopPct": 44.67,
+    "margin": 3.05
+  },
+  {
+    "district": "WA-09",
+    "state": "WA",
+    "demVotes": 205193,
+    "gopVotes": 67956,
+    "totalVotes": 291192,
+    "demPct": 70.47,
+    "gopPct": 23.34,
+    "margin": 47.13
+  },
+  {
+    "district": "WA-10",
+    "state": "WA",
+    "demVotes": 151373,
+    "gopVotes": 117861,
+    "totalVotes": 295356,
+    "demPct": 51.25,
+    "gopPct": 39.9,
+    "margin": 11.35
+  },
+  {
+    "district": "WI-01",
+    "state": "WI",
+    "demVotes": 150436,
+    "gopVotes": 187372,
+    "totalVotes": 355961,
+    "demPct": 42.26,
+    "gopPct": 52.64,
+    "margin": -10.38
+  },
+  {
+    "district": "WI-02",
+    "state": "WI",
+    "demVotes": 271507,
+    "gopVotes": 119608,
+    "totalVotes": 412803,
+    "demPct": 65.77,
+    "gopPct": 28.97,
+    "margin": 36.8
+  },
+  {
+    "district": "WI-03",
+    "state": "WI",
+    "demVotes": 160999,
+    "gopVotes": 177172,
+    "totalVotes": 359555,
+    "demPct": 44.78,
+    "gopPct": 49.28,
+    "margin": -4.5
+  },
+  {
+    "district": "WI-04",
+    "state": "WI",
+    "demVotes": 228226,
+    "gopVotes": 67287,
+    "totalVotes": 308575,
+    "demPct": 73.96,
+    "gopPct": 21.81,
+    "margin": 52.15
+  },
+  {
+    "district": "WI-05",
+    "state": "WI",
+    "demVotes": 148900,
+    "gopVotes": 229325,
+    "totalVotes": 399261,
+    "demPct": 37.29,
+    "gopPct": 57.44,
+    "margin": -20.15
+  },
+  {
+    "district": "WI-06",
+    "state": "WI",
+    "demVotes": 141917,
+    "gopVotes": 203433,
+    "totalVotes": 365442,
+    "demPct": 38.83,
+    "gopPct": 55.67,
+    "margin": -16.84
+  },
+  {
+    "district": "WI-07",
+    "state": "WI",
+    "demVotes": 137874,
+    "gopVotes": 213467,
+    "totalVotes": 369841,
+    "demPct": 37.28,
+    "gopPct": 57.72,
+    "margin": -20.44
+  },
+  {
+    "district": "WI-08",
+    "state": "WI",
+    "demVotes": 142677,
+    "gopVotes": 207620,
+    "totalVotes": 369562,
+    "demPct": 38.61,
+    "gopPct": 56.18,
+    "margin": -17.57
+  },
+  {
+    "district": "WV-01",
+    "state": "WV",
+    "demVotes": 64384,
+    "gopVotes": 165934,
+    "totalVotes": 243894,
+    "demPct": 26.4,
+    "gopPct": 68.04,
+    "margin": -41.64
+  },
+  {
+    "district": "WV-02",
+    "state": "WV",
+    "demVotes": 73487,
+    "gopVotes": 164674,
+    "totalVotes": 250267,
+    "demPct": 29.36,
+    "gopPct": 65.8,
+    "margin": -36.44
+  },
+  {
+    "district": "WV-03",
+    "state": "WV",
+    "demVotes": 50923,
+    "gopVotes": 158763,
+    "totalVotes": 218890,
+    "demPct": 23.26,
+    "gopPct": 72.53,
+    "margin": -49.27
+  },
+  {
+    "district": "WY-AL",
+    "state": "WY",
+    "demVotes": 55973,
+    "gopVotes": 174419,
+    "totalVotes": 248945,
+    "demPct": 22.48,
+    "gopPct": 70.06,
+    "margin": -47.58
+  }
+]

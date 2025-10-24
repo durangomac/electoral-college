@@ -5,7 +5,7 @@ import { glob } from 'glob';
 import { join } from 'node:path';
 
 const CONTENT = ['electoral-college/src/**/*.html', 'electoral-college/src/**/*.ts'];
-const STYLES  = ['selectoral-college/src/**/*.scss', 'electoral-college/src/**/*.css'];
+const STYLES  = ['electoral-college/src/**/*.scss', 'electoral-college/src/**/*.css'];
 
 const SAFELIST = {
   standard: ['open', 'info'],

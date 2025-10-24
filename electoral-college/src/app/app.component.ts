@@ -281,6 +281,8 @@ export class AppComponent implements OnInit {
   evByState: Record<string, number> = {};
   candidateOrder: string[] = [];
   stateSummary: { state: string; total: number; byCandidate: Record<string, number> }[] = [];
+  // Popular vote by state (mirrors the EV state summary shape)
+  statePopularSummary: { state: string; total: number; byCandidate: Record<string, number> }[] = [];
   private computedPerState: Record<string, Record<string, number>> = {};
 
   // Derived view model for proportional map (winner fill + EV split caption)
@@ -534,6 +536,7 @@ export class AppComponent implements OnInit {
           }
         }
         this.stateSummary = this.buildStateSummary();
+        this.statePopularSummary = this.buildStatePopularSummary();
         this.cdr.markForCheck();
       });
 
@@ -560,6 +563,7 @@ export class AppComponent implements OnInit {
         // ensure derived display/summary always use compute() results
         this.perDistrictWinnerDisplay = this.buildPerDistrictWinnerDisplay();
         this.stateSummary = this.buildStateSummary();
+        this.statePopularSummary = this.buildStatePopularSummary();
         if (!Object.keys(this.perDistrictWinner || {}).length) {
           console.warn('[app] perDistrictWinner is empty after compute(); check AllocationService per-district logic.');
         }
@@ -925,7 +929,72 @@ export class AppComponent implements OnInit {
     }
 
     rows.sort((a, b) => a.state.localeCompare(b.state));
+    console.log('[app.buildStateSummary] rows - return', rows);
     return rows;
+  }
+
+  /** Build a per-state popular-vote summary that mirrors the EV state summary structure (simple). */
+  private buildStatePopularSummary() {
+    const order = this.candidateOrder || [];
+
+    // Pick DEM/GOP ids in the simplest way possible to mirror buildStateSummary columns
+    const demId = order.find(id => id === 'dem') ?? order[0] ?? 'dem';
+    const gopId = order.find(id => id === 'gop') ?? order[1] ?? (order[0] ?? 'gop');
+
+    // Helper to robustly parse integers from strings with commas/percent signs
+    const toInt = (v: any): number => {
+      if (v == null) return 0;
+      const s = String(v).replace(/[^0-9\-]/g, '');
+      const n = parseInt(s, 10);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    // Aggregate from district results only (keep it simple and reproducible)
+    const statePV: Record<string, { dem: number; gop: number; total: number }> = {};
+    const rows: any[] = Array.isArray(this.filteredDistrictResults) ? this.filteredDistrictResults : [];
+    for (const r of rows) {
+      const key = districtKeyFromRecord(r);
+      if (!key || key.length < 2) continue;
+      const st = key.slice(0, 2);
+
+      const votesObj: any = (r as any)?.votes ?? (r as any)?.Votes ?? null;
+      let dem = 0, gop = 0, total = 0;
+      if (votesObj && typeof votesObj === 'object') {
+        dem = toInt(votesObj.dem ?? votesObj.D ?? votesObj.demVotes);
+        gop = toInt(votesObj.gop ?? votesObj.R ?? votesObj.gopVotes);
+        total = toInt(votesObj.total ?? votesObj.Total ?? votesObj.totalVotes);
+      } else {
+        dem = toInt((r as any)?.demVotes ?? (r as any)?.D);
+        gop = toInt((r as any)?.gopVotes ?? (r as any)?.R);
+        total = toInt((r as any)?.totalVotes ?? (r as any)?.Total);
+      }
+      if (!total) total = dem + gop;
+
+      (statePV[st] ||= { dem: 0, gop: 0, total: 0 });
+      statePV[st].dem += dem;
+      statePV[st].gop += gop;
+      statePV[st].total += total;
+      //console.log('[app.buildStatePopularSummary] row', { state: st, district: key, votes: { dem, gop, total } });
+      console.log('[app.buildStatePopularSummar] looking rows values', r, st, dem, gop, total, statePV);
+    }
+
+    // Shape rows just like buildStateSummary: { state, total, byCandidate }
+    const rowsOut: { state: string; total: number; byCandidate: Record<string, number> }[] = [];
+    const states = (this.statesList && this.statesList.length) ? this.statesList : Object.keys(statePV);
+
+    for (const st of states) {
+      const pv = statePV[st] || { dem: 0, gop: 0, total: 0 };
+      const byCandidate: Record<string, number> = {};
+      for (const cid of order) byCandidate[cid] = 0;
+      byCandidate[demId] = (byCandidate[demId] || 0) + (pv.dem || 0);
+      byCandidate[gopId] = (byCandidate[gopId] || 0) + (pv.gop || 0);
+      rowsOut.push({ state: st, total: pv.total || (pv.dem + pv.gop), byCandidate });
+    }
+
+    rowsOut.sort((a, b) => a.state.localeCompare(b.state));
+    console.log('[app.buildStatePopularSummary] rows', rows);
+    console.log('[app.buildStatePopularSummary] rowsOut - return', rowsOut);
+    return rowsOut;
   }
 
   // computeNow removed

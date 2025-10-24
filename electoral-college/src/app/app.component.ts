@@ -180,7 +180,7 @@ function districtKeyFromRecord(rec: any): string | null {
   if (!usps && typeof rec.state === 'string' && rec.state.length === 2) usps = rec.state.toUpperCase();
 
   // derive district number
-  let cd: any = rec.CD118FP ?? rec.CD117FP ?? rec.CD116FP ?? rec.CD115FP ?? rec.CD ?? rec.DISTRICT ?? rec.districtNumber ?? rec.district_num ?? null;
+  let cd: any = rec.CD118FP ?? rec.CD117FP ?? rec.CD116FP ?? rec.CD115FP ?? rec.CD110FP ?? rec.CD ?? rec.DISTRICT ?? rec.districtNumber ?? rec.district_num ?? null;
   if (cd == null && /^\d{4}$/.test(geoid)) cd = geoid.slice(2);
   if (cd == null && /^\d{5}$/.test(geoid)) cd = geoid.slice(3);
   if (cd === '0' || cd === '00') cd = 'AL';

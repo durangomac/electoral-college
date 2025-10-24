@@ -28,7 +28,7 @@ const MANIFEST = {
   },
   2008: {
     // Daily Kos/The Downballot: 2008 under 2006/2008/2010 districts
-    SHEET_ID: '1l7W130tPRF6dQ4JoqlQJSJexnEg4rZct-7kwDXqgoLE',
+    SHEET_ID: '1BTbMg2krKUJ4CXegyLJyIXkJ19okjNhb-4bNnw3Doao',
     GID: '391673686',
   },
 };

@@ -144,7 +144,8 @@ export class MapGenericComponent implements OnChanges {
     // Prefer explicit CD fields; fall back to GEOID last two chars
     let rawCd: any =
       props?.CD118FP ?? props?.CD117FP ?? props?.CD116FP ?? props?.CD115FP ??
-      props?.CD ?? props?.DISTRICT ?? props?.SLDLST ?? props?.SLDUST;
+      props?.CD ?? props?.DISTRICT ?? props?.SLDLST ?? props?.SLDUST ??
+      props?.CD110FP;
 
     if (rawCd == null && props?.GEOID != null) {
       const geoid = String(props.GEOID).trim();

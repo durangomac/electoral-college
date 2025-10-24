@@ -186,7 +186,7 @@ export class AllocationService {
             let key = normalizeDistrictKey((cd as any).district_key ?? (cd as any).district ?? (cd as any).DISTRICT ?? (cd as any).GEOID ?? (cd as any).geoid);
             if (!key) {
               // build from state + discovered district number fields
-              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? null;
+              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? (cd as any).CD110FP ?? null;
               if (rawDn == null) {
                 const geoid = ((cd as any).GEOID || (cd as any).GEOID20 || (cd as any).geoid || '').toString();
                 if (/^\d{4}$/.test(geoid)) rawDn = geoid.slice(2);
@@ -275,7 +275,7 @@ export class AllocationService {
           let st = toUspsFromFipsOrUsps((r as any).state) || toUspsFromFipsOrUsps((r as any).STATE) || toUspsFromFipsOrUsps((r as any).STATEFP);
           const geoid = ((r as any).GEOID || (r as any).GEOID20 || (r as any).geoid || '').toString();
           if (!st && /^\d{4,5}$/.test(geoid)) st = FIPS_TO_USPS[geoid.slice(0,2)] || null;
-          let cd: any = (r as any).CD118FP ?? (r as any).CD117FP ?? (r as any).CD116FP ?? (r as any).CD115FP ?? (r as any).CD ?? (r as any).DISTRICT ?? (r as any).districtNumber ?? (r as any).district_num ?? null;
+          let cd: any = (r as any).CD118FP ?? (r as any).CD117FP ?? (r as any).CD116FP ?? (r as any).CD115FP ?? (r as any).CD110FP ?? (r as any).CD ?? (r as any).DISTRICT ?? (r as any).districtNumber ?? (r as any).district_num ?? null;
           if (cd == null && /^\d{4}$/.test(geoid)) cd = geoid.slice(2);
           if (cd == null && /^\d{5}$/.test(geoid)) cd = geoid.slice(3);
           if (cd === '0' || cd === '00') cd = 'AL';
@@ -311,7 +311,7 @@ export class AllocationService {
           for (const cd of (cdsByState[state] || [])) {
             let key = normalizeDistrictKey((cd as any).district_key ?? (cd as any).district ?? (cd as any).DISTRICT ?? (cd as any).GEOID ?? (cd as any).geoid);
             if (!key) {
-              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? null;
+              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? (cd as any).CD110FP ?? null;
               if (rawDn == null) {
                 const geoid = ((cd as any).GEOID || (cd as any).GEOID20 || (cd as any).geoid || '').toString();
                 if (/^\d{4}$/.test(geoid)) rawDn = geoid.slice(2);
@@ -331,7 +331,7 @@ export class AllocationService {
           for (const cd of (cdsByState[state] || [])) {
             let key = normalizeDistrictKey((cd as any).district_key ?? (cd as any).district ?? (cd as any).DISTRICT ?? (cd as any).GEOID ?? (cd as any).geoid);
             if (!key) {
-              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? null;
+              let rawDn: any = (cd as any).districtNumber ?? (cd as any).district_num ?? (cd as any).DISTRICT ?? (cd as any).CD ?? (cd as any).CD118FP ?? (cd as any).CD117FP ?? (cd as any).CD116FP ?? (cd as any).CD115FP ?? (cd as any).CD110FP ?? null;
               if (rawDn == null) {
                 const geoid = ((cd as any).GEOID || (cd as any).GEOID20 || (cd as any).geoid || '').toString();
                 if (/^\d{4}$/.test(geoid)) rawDn = geoid.slice(2);

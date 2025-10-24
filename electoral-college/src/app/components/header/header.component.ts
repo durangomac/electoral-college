@@ -13,5 +13,5 @@ export class HeaderComponent {
   @Input() year!: number;
   @Output() yearChange = new EventEmitter<number>();
 
-  years = [2024, 2020, 2016, 2012, 2008];
+  years = [2024, 2020, 2016, 2012];
 }

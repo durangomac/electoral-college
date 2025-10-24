@@ -1,3 +1,27 @@
+<header class="app-header">
+  <button class="burger" (click)="toggleFlyout()" aria-label="Open menu">☰</button>
+  <h1 class="app-title">Electoral College Explorer</h1>
+</header>
+
+<div class="flyout-overlay" [class.open]="flyoutOpen" (click)="toggleFlyout()"></div>
+
+<aside class="flyout" [class.open]="flyoutOpen" role="navigation" aria-label="Main Menu">
+  <nav class="flyout-nav">
+    <a (click)="openPage('about')">About</a>
+    <a (click)="openPage('contact')">Contact</a>
+    <a (click)="openPage('methods')">Calculation Methods</a>
+    <hr />
+    <section class="menu-controls">
+      <h3>Options</h3>
+      <!-- Moved controls into the menu -->
+      <app-state-controls
+        [states]="statesList"
+        [overrides]="latestOverrides || {}"
+        (changeMode)="onChangeStateMode($event)">
+      </app-state-controls>
+    </section>
+  </nav>
+</aside>
 <app-header [year]="(year$|async)!" (yearChange)="onYearChange($event)"></app-header>
 
 <main class="layout">
@@ -11,6 +35,32 @@
         [totals]="(computed$|async)?.totalByCandidate || {}"
         [colors]="colors">
       </app-electoral-bar>
+    </section>
+
+    <section [ngSwitch]="selectedPage" class="page-host">
+      <ng-container *ngSwitchCase="'about'">
+        <article class="page">
+          <h2>About</h2>
+          <p>This project explores Electoral College and popular vote scenarios across district and statewide allocation methods.</p>
+        </article>
+      </ng-container>
+      <ng-container *ngSwitchCase="'contact'">
+        <article class="page">
+          <h2>Contact</h2>
+          <p>Questions or feedback? Reach out to the project team.</p>
+        </article>
+      </ng-container>
+      <ng-container *ngSwitchCase="'methods'">
+        <article class="page">
+          <h2>Calculation Methods</h2>
+          <ul>
+            <li><strong>Actuals</strong> — Certified results by state and district.</li>
+            <li><strong>Statewide Proportional</strong> — Allocate proportionally by statewide share.</li>
+            <li><strong>District-based</strong> — One unit per district winner plus at-large.</li>
+            <li><strong>National Proportional</strong> — Apply national shares to state totals.</li>
+          </ul>
+        </article>
+      </ng-container>
     </section>
 
     <section class="maps-grid">
@@ -68,14 +118,29 @@
           </tbody>
         </table>
       </div>
-
-      <aside class="controls">
-        <app-state-controls
-          [states]="statesList"
-          [overrides]="latestOverrides || {}"
-          (changeMode)="onChangeStateMode($event)">
-        </app-state-controls>
-      </aside>
+      <section class="popular-summary" *ngIf="popularTotals$ | async as pop">
+        <div class="summary-row">
+          <div class="summary-item dem">
+            <div class="label">Democratic</div>
+            <div class="value">{{ pop.demVotes | number }}</div>
+            <div class="pct">{{ pop.demPct }}%</div>
+          </div>
+          <div class="summary-item gop">
+            <div class="label">Republican</div>
+            <div class="value">{{ pop.gopVotes | number }}</div>
+            <div class="pct">{{ pop.gopPct }}%</div>
+          </div>
+          <div class="summary-item total">
+            <div class="label">Total Votes</div>
+            <div class="value">{{ pop.totalVotes | number }}</div>
+            <div class="pct">Margin: {{ pop.margin }} pts</div>
+          </div>
+        </div>
+        <div class="summary-bar">
+          <div class="bar dem" [style.width.%]="pop.demPct"></div>
+          <div class="bar gop" [style.width.%]="pop.gopPct"></div>
+        </div>
+      </section>
     </section>
 
   </ng-container>

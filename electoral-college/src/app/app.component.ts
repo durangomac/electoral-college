@@ -251,6 +251,15 @@ export class AppComponent implements OnInit {
   public pendingYear: number | null = null;
   public errorMessage: string | null = null;
 
+  // Flyout + page state
+  flyoutOpen = false;
+  selectedPage: 'home' | 'about' | 'contact' | 'methods' = 'home';
+
+  // Aggregated national popular-vote totals (from the currently loaded dataset)
+  popularTotals$!: Observable<{
+    demVotes: number; gopVotes: number; totalVotes: number; demPct: number; gopPct: number; margin: number;
+  } | null>;
+
   // Debug/load guards
   private inFlightLoad: { year: number, startedAt: number } | null = null;
   private serviceLoadAttempts = new Set<number>();
@@ -291,6 +300,27 @@ export class AppComponent implements OnInit {
     this.dataset$ = this.store.select(selectDataset);
     this.computed$ = this.store.select(selectComputed);
     this.overrides$ = this.store.select(selectOverrides);
+
+    // Aggregate national popular vote from the dataset
+    this.popularTotals$ = this.dataset$.pipe(
+      map((ds: any) => {
+        if (!ds) return null;
+        // Prefer the district-level array your dataset already exposes
+        const rows: any[] = Array.isArray(ds?.districtResults) ? ds.districtResults : (Array.isArray(ds) ? ds : []);
+        if (!rows.length) return null;
+        let dem = 0, gop = 0, total = 0;
+        for (const r of rows) {
+          const d = Number(r?.demVotes) || 0;
+          const g = Number(r?.gopVotes) || 0;
+          const t = Number(r?.totalVotes) || (d + g);
+          dem += d; gop += g; total += t;
+        }
+        const demPct = total ? +(100 * dem / total).toFixed(2) : 0;
+        const gopPct = total ? +(100 * gop / total).toFixed(2) : 0;
+        const margin = +(demPct - gopPct).toFixed(2);
+        return { demVotes: dem, gopVotes: gop, totalVotes: total, demPct, gopPct, margin };
+      })
+    );
 
     // Initialize proportionalMap$ AFTER computed$ is assigned to avoid undefined.pipe during field init
     this.proportionalMap$ = this.computed$.pipe(
@@ -552,6 +582,13 @@ export class AppComponent implements OnInit {
       });
 
     // --- End of constructor ---
+  }
+
+  // --- Flyout helpers ---
+  toggleFlyout() { this.flyoutOpen = !this.flyoutOpen; }
+  openPage(page: 'home' | 'about' | 'contact' | 'methods') {
+    this.selectedPage = page;
+    this.flyoutOpen = false;
   }
 
   // Detect if a proportional mode is active from the latest overrides

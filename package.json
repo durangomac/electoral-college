@@ -1,5 +1,15 @@
 {
   "dependencies": {
     "@ngrx/effects": "^20.0.1"
+  },
+  "devDependencies": {
+    "glob": "^10.4.5",
+    "purgecss": "^6.0.0"
+  },
+  "scripts": {
+    "css:unused": "node scripts/css/analyze-unused-css.mjs",
+    "css:purge:dry": "node scripts/css/purge-scss.mjs --dry",
+    "css:purge:apply": "node scripts/css/purge-scss.mjs --apply",
+    "css:purge:dist": "npm run build && purgecss --content dist/**/browser/**/*.html dist/**/browser/**/*.js --css dist/**/browser/**/*.css --output dist --safelist 'ng-*,cdk-*,mat-*,open,info'"
   }
 }

@@ -52,6 +52,14 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "purgecss": "^6.0.0",
+    "glob": "^10.3.10"
+  },
+  "scripts": {
+    "css:unused": "node scripts/css/analyze-unused-css.mjs",
+    "css:purge:dry": "node scripts/css/purge-scss.mjs --dry",
+    "css:purge:apply": "node scripts/css/purge-scss.mjs --apply",
+    "css:purge:dist": "npm run build && purgecss --content dist/**/browser/**/*.html dist/**/browser/**/*.js --css dist/**/browser/**/*.css --output dist --safelist 'ng-*,cdk-*,mat-*,open,info'"
   }
 }

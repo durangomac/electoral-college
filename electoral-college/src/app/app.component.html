@@ -1,4 +1,4 @@
-<header class="app-header">
+<header class="app-header" [class.info]="selectedPage !== 'home'">
   <button class="burger" (click)="toggleFlyout()" aria-label="Open menu">☰</button>
   <h1 class="app-title">Electoral College Explorer</h1>
 </header>
@@ -11,6 +11,7 @@
     <button class="flyout-close" (click)="toggleFlyout()" aria-label="Close menu">×</button>
   </div>
   <nav class="flyout-nav">
+    <a routerLink="/" (click)="openPage('home')">Home</a>
     <a routerLink="/about" (click)="openPage('about')">About</a>
     <a routerLink="/contact" (click)="openPage('contact')">Contact</a>
     <a routerLink="/methods" (click)="openPage('methods')">Calculation Methods</a>
@@ -18,9 +19,7 @@
     <section class="menu-controls">
       <h3>Options</h3>
       <!-- Moved controls into the menu -->
-      <app-state-controls
-        [states]="statesList"
-        [overrides]="latestOverrides || {}"
+      <app-state-controls [states]="statesList" [overrides]="latestOverrides || {}"
         (changeMode)="onChangeStateMode($event)">
       </app-state-controls>
     </section>
@@ -28,7 +27,7 @@
     <button class="flyout-collapse" (click)="toggleFlyout()" aria-label="Collapse menu">Collapse</button>
   </nav>
 </aside>
-<app-header [year]="(year$|async)!" (yearChange)="onYearChange($event)"></app-header>
+<app-header *ngIf="selectedPage === 'home'" [year]="(year$|async)!" (yearChange)="onYearChange($event)"></app-header>
 
 <main class="layout" *ngIf="selectedPage === 'home'">
   <ng-template #loading>
@@ -37,39 +36,28 @@
 
   <ng-container *ngIf="ready; else loading">
     <section class="top">
-      <app-electoral-bar
-        [totals]="(computed$|async)?.totalByCandidate || {}"
-        [colors]="colors">
+      <app-electoral-bar [totals]="(computed$|async)?.totalByCandidate || {}" [colors]="colors">
       </app-electoral-bar>
     </section>
 
     <section class="maps-grid">
       <div class="map-col" *ngIf="!isProportionalMode">
         <h3>House Districts (1 EV each)</h3>
-        <app-map-generic #distMap
-          [mapType]="'districts'"
-          [topoUrl]="districtsTopoUrl"
-          [winnerMap]="perDistrictWinnerDisplay"
-          [colorMap]="colors">
+        <app-map-generic #distMap [mapType]="'districts'" [topoUrl]="districtsTopoUrl"
+          [winnerMap]="perDistrictWinnerDisplay" [colorMap]="colors">
         </app-map-generic>
       </div>
       <div class="map-col" *ngIf="!isProportionalMode">
         <h3>Senate EVs (2 per state)</h3>
-        <app-map-generic #senMap [mapType]="'state'"
-          [topoUrl]="'assets/geo/us-states-topo.json'"
-          [winnerMap]="statewideWinner"
-          [colorMap]="colors">
+        <app-map-generic #senMap [mapType]="'state'" [topoUrl]="'assets/geo/us-states-topo.json'"
+          [winnerMap]="statewideWinner" [colorMap]="colors">
         </app-map-generic>
       </div>
       <div class="map-col" *ngIf="isProportionalMode">
         <h3>Proportional View (winner fill + EV split)</h3>
-        <app-map-generic #propMap
-          [mapType]="'state'"
-          [topoUrl]="statesTopoUrl"
-          [winnerMap]="(computed$|async)?.statewideWinner"
-          [colorMap]="colors"
-          [labels]="(proportionalMap$|async)?.labels"
-          [height]="'50vh'">
+        <app-map-generic #propMap [mapType]="'state'" [topoUrl]="statesTopoUrl"
+          [winnerMap]="(computed$|async)?.statewideWinner" [colorMap]="colors"
+          [labels]="(proportionalMap$|async)?.labels" [height]="'50vh'">
         </app-map-generic>
       </div>
     </section>
@@ -131,7 +119,8 @@
   <ng-container *ngSwitchCase="'about'">
     <article class="page">
       <h2>About</h2>
-      <p>This project explores Electoral College and popular vote scenarios across district and statewide allocation methods.</p>
+      <p>This project explores Electoral College and popular vote scenarios across district and statewide allocation
+        methods.</p>
     </article>
   </ng-container>
   <ng-container *ngSwitchCase="'contact'">

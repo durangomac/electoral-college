@@ -187,3 +187,25 @@ app-electoral-bar, app-header, app-map-generic {
 .flyout-collapse:hover {
   background: #f7f7f7;
 }
+
+/* Fullscreen flyout for smallest screens */
+@media (max-width: 480px) {
+  .flyout {
+    width: 100vw;
+    height: 100vh;
+    transform: translateX(-100%);
+  }
+  .flyout.open {
+    transform: translateX(0);
+  }
+  .flyout-header {
+    border-bottom: none;
+  }
+  .flyout-nav {
+    padding-top: 40px;
+    font-size: 1.1rem;
+  }
+  .flyout-overlay {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
